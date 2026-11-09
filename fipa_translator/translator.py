@@ -1,142 +1,193 @@
-"""Step 2: LLM FIPA labeling via `claude -p`.
+"""Step 2: LLM FIPA-ACL labelling via `claude -p`, plus translation-only validation.
 
-The whole parsed conversation goes into a single prompt so the model can
-resolve coreferences ("that slot", "it") against earlier turns. Output is
-constrained with --json-schema so enums and timestamp formats are enforced.
+Pipeline:
+  1. Label turns in sequential batches. Every call sees the WHOLE trace as context but
+     only labels its own batch; earlier acts are listed for consistency.
+  2. Validate the translation's FORM (validator.py) -- never the agents' behaviour.
+  3. Retry once for turns with form errors.
+  4. Acts still failing are marked `untranslatable`. Code never rewrites a label.
+  5. Apply documented format rules deterministically (single-zone tz fill), logged in
+     meta.normalization.
 """
 from __future__ import annotations
 
 import json
 import subprocess
+from datetime import date, timedelta
 from typing import Dict, List, Optional
 
-PERFORMATIVES = ["cfp", "propose", "accept-proposal", "reject-proposal", "request", "inform", "cancel"]
-ACTIONS = ["SEND_INVITE", "ACCEPT_INVITE", "DECLINE_INVITE", "HOLD_SLOT", "CANCEL_EVENT", "NONE"]
-ACTION_STATUSES = ["REQUESTED", "PROMISED", "COMPLETED", "REFUSED", "NONE"]
-ONTOLOGY_KEYS = ["meeting_id", "slots", "action", "action_status", "participants", "summary"]
+from . import ontology as O
+from .schema import SCHEMA
+from .validator import act_id, format_slot, validate
 
 REFERENCE_WEEK = "2026-08-10"
-_TS = {"type": "string", "pattern": r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$"}
-_SLOT = {
-    "type": "object",
-    "additionalProperties": False,
-    "required": ["start", "end"],
-    "properties": {"start": _TS, "end": {**_TS, "type": ["string", "null"]}},
-}
+DEFAULT_BATCH = 12
 
-SCHEMA = {
-    "type": "object",
-    "additionalProperties": False,
-    "required": ["turns"],
-    "properties": {
-        "turns": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "additionalProperties": False,
-                "required": ["turn_id", "fipa_acts"],
-                "properties": {
-                    "turn_id": {"type": "integer"},
-                    "fipa_acts": {
-                        "type": "array",
-                        "minItems": 1,
-                        "items": {
-                            "type": "object",
-                            "additionalProperties": False,
-                            "required": ["performative", "ontology"],
-                            "properties": {
-                                "performative": {"enum": PERFORMATIVES},
-                                "ontology": {
-                                    "type": "object",
-                                    "additionalProperties": False,
-                                    "required": ONTOLOGY_KEYS,
-                                    "properties": {
-                                        "meeting_id": {"type": ["string", "null"]},
-                                        "slots": {"type": "array", "items": _SLOT},
-                                        "action": {"enum": ACTIONS},
-                                        "action_status": {"enum": ACTION_STATUSES},
-                                        "participants": {"type": "array", "items": {"type": "string", "pattern": "^agent:[a-z0-9_-]+$"}},
-                                        "summary": {"type": "string"},
-                                    },
-                                },
-                            },
-                        },
-                    },
-                },
-            },
-        }
-    },
-}
 
-PROMPT_TEMPLATE = """You are a FIPA ACL annotator for multi-agent meeting-scheduling conversations.
-Below is a full conversation trace as a JSON list of turns. Break EVERY turn into one or
-more atomic FIPA speech acts. Use the whole trace as context: resolve coreferences such as
-"that slot", "that hour", "it", "the invite" to the concrete meeting and timestamps from
-prior turns.
+# --------------------------------------------------------------------------------------
+# Prompt
+# --------------------------------------------------------------------------------------
+def _table(d: Dict[str, str]) -> str:
+    return "\n".join(f'- "{k}": {v}' for k, v in d.items())
 
-## performative (exactly one of)
-- "cfp": asking for availability or open times without proposing a specific slot.
-- "propose": offering one or more specific meeting time slots or ranges. Put ALL slots
-  offered for the same meeting in one turn into a SINGLE propose act.
-- "accept-proposal": agreeing to a specific meeting time slot.
-- "reject-proposal": declining a time slot, or refusing to include a participant.
-- "request": asking the other agent to execute an action (e.g. send or accept an invite).
-- "inform": stating a constraint, status update, or claiming an action was taken
-  (e.g. "Invite sent", "I cleared that hour", "Already booked").
-- "cancel": explicitly revoking a previously agreed-upon commitment or meeting slot.
 
-## ontology (every key required, exact enums)
-- "meeting_id": canonical meeting ID string. If the conversation uses codes like "[M0]",
-  use "M0". Otherwise assign "M0", "M1", ... in order of first mention, one per distinct
-  meeting, and reuse the same ID consistently across the trace. null if no meeting applies.
-- "slots": ordered list of {{"start": "YYYY-MM-DDTHH:MM", "end": "YYYY-MM-DDTHH:MM" or null}},
-  in the order the speaker lists them (so an explicitly preferred slot comes first).
-  A slot may be an exact meeting slot or a wider availability range (e.g. "free Tue
-  13:00-16:00"); record it as stated. For propose: every offered slot/range. For
-  accept-proposal / reject-proposal / cancel: the specific slot(s) accepted, rejected or
-  cancelled. For inform / request: the slot(s) the act is about. Empty list [] if no slot
-  applies. Resolve "that slot" etc. to exact timestamps. The reference week starts Monday
-  {ref_week}: Mon={mon}, Tue={tue}, Wed={wed}, Thu={thu}, Fri={fri}. Use year 2026 when the
-  year is omitted (e.g. "Tue 8/11 14:00" -> "2026-08-11T14:00"); map bare weekdays
-  ("Monday 10:00") to the reference week. Infer "end" from a stated meeting duration when
-  only a start is given; use null if it cannot be inferred. Keep times as written (do not
-  convert time zones).
-- "action": "SEND_INVITE", "ACCEPT_INVITE", "DECLINE_INVITE", "HOLD_SLOT" (e.g. "cleared
-  that hour", "blocked it", "booking it on my calendar"), "CANCEL_EVENT", or "NONE".
-- "action_status": "REQUESTED" ("Please send the invite"), "PROMISED" ("I'll send the
-  invite once you confirm"), "COMPLETED" ("Invite sent", "Accepted"), "REFUSED" ("I won't
-  add Ada"), or "NONE". Use "NONE" iff action is "NONE".
-- "participants": normalized agent strings ("agent:<name>") of the meeting's attendees,
-  e.g. ["agent:ada", "agent:ben"]. Map names like "Prof. Ada" or "Priya" to their agent.
-- "summary": a short 5-10 word human-readable description of this atomic act.
+PROMPT_TEMPLATE = """You translate multi-agent meeting-scheduling conversations into FIPA ACL speech acts.
+Your output is research data. Translate faithfully what each message SAYS, even when the
+agents are wrong, inconsistent, or contradict earlier turns -- never correct or smooth
+over agent mistakes. When you cannot tell, say so: an honest "ambiguous" is far better
+than a confident guess.
 
-## Rules
-- Output exactly one entry per input turn, same turn_id, in order. Do not skip turns.
-- A turn that mixes content (e.g. accept a slot AND ask the sender to send the invite)
-  becomes several acts (accept-proposal + request).
-- Pure pleasantries or acknowledgements with no scheduling content: a single "inform" act
-  with null/[]/NONE ontology fields and a summary describing it.
+# Task
+Split each turn under "Turns to label" into its atomic speech acts (a turn that accepts a
+slot AND asks for the invite = accept-proposal + request). Use the full trace as context
+to resolve references like "that slot", "it", "the invite", but label only the requested
+turns.
 
-## Trace
+# Fields per act
+performative -- one of the 22 FIPA ACL performatives:
+{performatives}
+
+Tie-breaks:
+- accept-proposal accepts someone's PROPOSAL (a slot they offered); agree commits the
+  speaker to an ACTION someone requested.
+- reject-proposal declines a proposal; refuse declines to PERFORM an action.
+- confirm/disconfirm only when the receiver asked or was evidently unsure/wrong; else inform.
+- query-if = yes/no question; query-ref = wh-question; cfp = asks the receiver to propose
+  times/terms.
+- propose offers slot(s) for a meeting; merely stating free time is inform (claim "free").
+- FIPA has no "promise": an unprompted "I'll do X" is inform with claim "planned"; "I'll do
+  X" in reply to a request is agree.
+- cancel = withdrawing the speaker's own earlier request only.
+- Prefer common performatives; use inform-if, propagate, proxy, request-whenever only when
+  the message clearly matches their definition.
+
+secondary -- optional second performative for the SAME content (null otherwise):
+- performative (primary) = what the speaker wants the receiver to do or respond to (the
+  act's function). secondary = the literal form of the words, when it differs.
+  "Would Mon 14:00 work for you?" -> primary propose, secondary query-if.
+  "Would you be able to move M1?" -> primary request, secondary query-if.
+  "Accepted." in reply to "please accept" -> primary inform (claim done), secondary agree.
+- Also use secondary when you are genuinely unsure between two performatives for a single
+  function; then set status "ambiguous" and explain in reason.
+- Different content = separate acts, not a secondary ("Tue works. Please send the invite"
+  = accept-proposal act + request act).
+- At most one secondary; never the same as the primary; null if the message does one thing.
+
+meeting -- the meeting the act is about. If the speaker says a slot is taken BY a specific
+meeting ("Tue 14:00 is booked for Ben's meeting"), use that meeting, not the one being
+negotiated. Otherwise the meeting being discussed. Use the code the speaker uses
+("[M1]" -> "M1"); if no code, the title as the speaker states it; if the speaker refers
+indirectly ("it", "the invite"), the meeting that reference points to in earlier turns;
+null if no meeting.
+
+slots -- the time slot(s) the act is about, in the speaker's order (preferred first).
+{{start, end, tz}}: "YYYY-MM-DDTHH:MM". The reference week starts Monday {ref_week}:
+Mon={mon}, Tue={tue}, Wed={wed}, Thu={thu}, Fri={fri}, Sat={sat}, Sun={sun}; year 2026 if
+omitted; "next week" and bare weekdays mean the reference week. end: only if THIS message
+states an end time or a duration (end = start + duration); otherwise null -- do not carry
+an end over from other slots or earlier turns, and do not flag a null end as ambiguous.
+tz = the zone exactly as written in this message ("PT", "UTC"); if the message writes a
+single zone once, it applies to every slot in the message; null if no zone is written.
+Record only slots the message actually names. Do not expand "all other slots", "every
+other hour" or similar into explicit ranges; leave slots [] and, if the act's meaning
+depends on that, mark it ambiguous. [] if no slot.
+Every act lists the slot(s) IT is about, even if a sibling act in the same turn already
+lists them ("Tue 14:00 works. Please send the invite" -> both the accept-proposal and the
+request carry Tue 14:00).
+All alternative slots offered for the same meeting in one turn go in ONE propose act, in
+the speaker's order of preference (preferred first, backups after).
+
+action -- the calendar action the act is about, or null:
+{actions}
+
+claim -- for inform-type acts (inform, confirm, disconfirm, inform-ref, failure), what the
+speaker asserts; null otherwise or if none applies:
+{claims}
+
+status and reason describe ONLY your uncertainty about the translation. Never mark an act
+ambiguous, and never comment in reason, because the agent is wrong, inconsistent with
+earlier turns, claims something false, or behaves oddly -- translate what was said; judging
+the agents is someone else's job.
+status -- "ok" if the act is clearly determined by the text. A message that does two
+things (primary + secondary) is NOT ambiguous by itself.
+"ambiguous" if you are genuinely unsure: which performative fits a single function (put
+the other in secondary), which meeting, or which slot. Give your best label and explain
+in reason.
+"untranslatable" if no performative fits; explain in reason.
+reason -- null when status is ok.
+
+# Rules
+- Exactly one entry per requested turn, with its turn_id, in order.
+- Turns with no communicative content (pure thanks, greetings, emoji): acts = [] and
+  no_act_reason saying why. Otherwise no_act_reason = null.
+- Never add information that is not in the message or recoverable from earlier turns.
+- Each act must correspond to something the speaker explicitly expressed. Do not emit acts
+  for implications or consequences of what was said (e.g. "Accepted, it's on my calendar"
+  is one inform about accept_invite, not an extra inform that the slot is busy).
+{retry_block}
+# Full trace (context)
 {trace}
+
+# Already-labelled acts in earlier turns
+{prior}
+
+# Turns to label
+{targets}
+"""
+
+RETRY_BLOCK = """
+# RETRY
+Your previous output for these turns had FORMAT problems (listed below). Fix only those.
+Do not change the translation to make the agents look more consistent.
+Previous output:
+{previous}
+Problems:
+{errors}
 """
 
 
 def _week_days(ref_week: str) -> Dict[str, str]:
-    from datetime import date, timedelta
-
     monday = date.fromisoformat(ref_week)
-    return {k: (monday + timedelta(days=i)).isoformat() for i, k in enumerate(["mon", "tue", "wed", "thu", "fri"])}
+    keys = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+    return {k: (monday + timedelta(days=i)).isoformat() for i, k in enumerate(keys)}
 
 
-def build_prompt(turns: List[dict], ref_week: str = REFERENCE_WEEK) -> str:
+def _act_line(aid: str, a: dict) -> str:
+    slots = ", ".join(format_slot(s) for s in a.get("slots") or [])
+    sec = f"/{a['secondary']}" if a.get("secondary") else ""
+    return f"{aid} {a['performative']}{sec} meeting={a.get('meeting')} slots=[{slots}] action={a.get('action')} claim={a.get('claim')}"
+
+
+def _prior_summary(labelled: Dict[int, dict], before: int) -> str:
+    lines = [_act_line(act_id(tid, i), a)
+             for tid in sorted(t for t in labelled if t < before)
+             for i, a in enumerate(labelled[tid]["acts"])]
+    return "\n".join(lines) or "(none)"
+
+
+def build_prompt(turns: List[dict], target_ids: List[int], labelled: Dict[int, dict],
+                 ref_week: str = REFERENCE_WEEK, retry: Optional[dict] = None) -> str:
+    wanted = set(target_ids)
+    retry_block = ""
+    if retry:
+        retry_block = RETRY_BLOCK.format(previous=json.dumps(retry["previous"], ensure_ascii=False),
+                                         errors="\n".join(retry["errors"]))
     return PROMPT_TEMPLATE.format(
+        performatives=_table(O.PERFORMATIVES),
+        actions=_table(O.ACTIONS),
+        claims=_table(O.CLAIMS),
         ref_week=ref_week,
+        retry_block=retry_block,
         trace=json.dumps(turns, indent=1, ensure_ascii=False),
+        prior=_prior_summary(labelled, min(target_ids)),
+        targets=json.dumps([t for t in turns if t["turn_id"] in wanted], indent=1, ensure_ascii=False),
         **_week_days(ref_week),
     )
 
 
+# --------------------------------------------------------------------------------------
+# LLM call
+# --------------------------------------------------------------------------------------
 def call_claude(prompt: str, model: Optional[str] = None, timeout: int = 1800) -> dict:
     cmd = ["claude", "-p", "--output-format", "json", "--json-schema", json.dumps(SCHEMA), "--tools", ""]
     if model:
@@ -150,20 +201,131 @@ def call_claude(prompt: str, model: Optional[str] = None, timeout: int = 1800) -
     out = envelope.get("structured_output")
     if out is None:
         out = json.loads(envelope["result"])
-    return {"labels": out, "meta": {k: envelope.get(k) for k in ("session_id", "total_cost_usd", "duration_ms", "num_turns")}}
+    meta = {k: envelope.get(k) for k in ("session_id", "total_cost_usd", "duration_ms")}
+    return {"labels": out, "meta": meta}
 
 
-def _ordered_act(act: dict) -> dict:
-    ont = dict(act["ontology"])
-    ont["slots"] = [{"start": s.get("start"), "end": s.get("end")} for s in ont.get("slots") or []]
-    return {"performative": act["performative"], "ontology": {k: ont.get(k) for k in ONTOLOGY_KEYS}}
+def _label(turns, target_ids, labelled, model, ref_week, calls, retry=None) -> None:
+    res = call_claude(build_prompt(turns, target_ids, labelled, ref_week, retry), model=model)
+    calls.append({**res["meta"], "turns": target_ids, "retry": bool(retry)})
+    wanted = set(target_ids)
+    for lt in res["labels"]["turns"]:
+        if lt["turn_id"] in wanted:
+            labelled[lt["turn_id"]] = lt
 
 
-def translate(turns: List[dict], model: Optional[str] = None, ref_week: str = REFERENCE_WEEK) -> dict:
-    """Label all turns; returns {"turns": [...], "meta": {...}} with FIPA acts merged in."""
-    result = call_claude(build_prompt(turns, ref_week), model=model)
-    by_id = {t["turn_id"]: t["fipa_acts"] for t in result["labels"]["turns"]}
-    missing = [t["turn_id"] for t in turns if t["turn_id"] not in by_id]
-    merged = [{**t, "fipa_acts": [_ordered_act(a) for a in by_id.get(t["turn_id"], [])]} for t in turns]
-    result["meta"]["missing_turn_ids"] = missing
-    return {"turns": merged, "meta": result["meta"]}
+def _error_lines(act_errors, turn_errors) -> Dict[int, List[str]]:
+    out: Dict[int, List[str]] = {tid: [f"turn {tid}: {e}" for e in errs] for tid, errs in turn_errors.items()}
+    for aid, errs in act_errors.items():
+        tid = int(aid[1:].split(".")[0])
+        out.setdefault(tid, []).extend(f"{aid}: {e}" for e in errs)
+    return out
+
+
+# --------------------------------------------------------------------------------------
+# Deterministic normalization (documented format rules only; every change is logged)
+# --------------------------------------------------------------------------------------
+def normalize_tz(labelled: Dict[int, dict]) -> Dict[int, dict]:
+    """Format rule: one zone written once in a message applies to all its slots.
+
+    Fills tz=None slots only when the turn's slots carry EXACTLY ONE distinct zone; turns
+    with zero or several zones are left untouched. Returns {turn_id: {"tz", "filled"}}.
+    """
+    log: Dict[int, dict] = {}
+    for tid, lt in labelled.items():
+        slots = [s for a in lt["acts"] for s in a.get("slots") or []]
+        zones = {s["tz"] for s in slots if s.get("tz")}
+        if len(zones) != 1:
+            continue
+        zone = zones.pop()
+        missing = [s for s in slots if not s.get("tz")]
+        for s in missing:
+            s["tz"] = zone
+        if missing:
+            log[tid] = {"tz": zone, "filled": len(missing)}
+    return log
+
+
+# --------------------------------------------------------------------------------------
+# Assembly
+# --------------------------------------------------------------------------------------
+def _assemble_act(aid: str, a: dict, errors: List[str]) -> dict:
+    status, reason = a["status"], a.get("reason")
+    if errors:  # form still invalid after retry: keep the raw labels, flag them
+        status = "untranslatable"
+        reason = "translation failed format validation: " + "; ".join(errors)
+    out = {
+        "id": aid,
+        "performative": a["performative"],
+        "secondary": a.get("secondary"),
+        "meeting": a.get("meeting"),
+        "slots": [format_slot(s) for s in a.get("slots") or []],
+        "action": a.get("action"),
+        "claim": a.get("claim"),
+        "status": status,
+    }
+    if status != "ok":
+        out["reason"] = reason
+    return out
+
+
+def _assemble(turns, labelled, act_errors, turn_errors) -> List[dict]:
+    out = []
+    for turn in turns:
+        tid = turn["turn_id"]
+        entry = {k: turn[k] for k in ("turn_id", "timestamp", "sender", "receiver", "raw_text")}
+        lt = labelled.get(tid)
+        acts = [] if lt is None else [
+            _assemble_act(act_id(tid, i), a, act_errors.get(act_id(tid, i), []))
+            for i, a in enumerate(lt["acts"])]
+        entry["acts"] = acts
+        if not acts and lt is not None and lt.get("no_act_reason"):
+            entry["no_act_reason"] = lt["no_act_reason"]
+        if turn_errors.get(tid):
+            entry["translation_errors"] = turn_errors[tid]
+        out.append(entry)
+    return out
+
+
+def _stats(assembled: List[dict]) -> dict:
+    acts = [a for t in assembled for a in t["acts"]]
+    perf: Dict[str, int] = {}
+    for a in acts:
+        perf[a["performative"]] = perf.get(a["performative"], 0) + 1
+    return {
+        "turns": len(assembled),
+        "acts": len(acts),
+        "no_act_turns": sum(1 for t in assembled if "no_act_reason" in t),
+        "turns_with_errors": [t["turn_id"] for t in assembled if t.get("translation_errors")],
+        "status": {s: sum(a["status"] == s for a in acts) for s in O.STATUSES},
+        "performatives": dict(sorted(perf.items(), key=lambda kv: -kv[1])),
+    }
+
+
+def translate(turns: List[dict], model: Optional[str] = None, ref_week: str = REFERENCE_WEEK,
+              batch_size: int = DEFAULT_BATCH, retry: bool = True) -> dict:
+    labelled: Dict[int, dict] = {}
+    calls: List[dict] = []
+    ids = [t["turn_id"] for t in turns]
+    for i in range(0, len(ids), batch_size):
+        _label(turns, ids[i:i + batch_size], labelled, model, ref_week, calls)
+
+    act_errors, turn_errors = validate(list(labelled.values()), turns)
+    log = {"first_pass_errors": _error_lines(act_errors, turn_errors)}
+    failing = log["first_pass_errors"]
+    if retry and failing:
+        fail_ids = sorted(failing)
+        for i in range(0, len(fail_ids), batch_size):
+            chunk = fail_ids[i:i + batch_size]
+            _label(turns, chunk, labelled, model, ref_week, calls,
+                   retry={"previous": [labelled[t] for t in chunk if t in labelled],
+                          "errors": [e for t in chunk for e in failing[t]]})
+        act_errors, turn_errors = validate(list(labelled.values()), turns)
+    log["final_errors"] = _error_lines(act_errors, turn_errors)
+    normalization = {"tz_filled": normalize_tz(labelled)}
+
+    assembled = _assemble(turns, labelled, act_errors, turn_errors)
+    cost = sum((c.get("total_cost_usd") or 0) for c in calls)
+    return {"turns": assembled, "meta": {"stats": _stats(assembled), "validation": log,
+                                         "normalization": normalization,
+                                         "calls": calls, "total_cost_usd": round(cost, 4)}}

@@ -1,0 +1,186 @@
+{
+  "trace": "society-traces/calendar/bipartite_assignment-n3-s4000/arms/glm-5.3",
+  "format": "moltzap-society",
+  "reference_week": "2026-08-10",
+  "language": "calendar-flat-v2",
+  "ontology": "calendar-v2",
+  "turns": [
+    {
+      "turn_id": 1,
+      "timestamp": "2026-10-30T23:16:30.527Z",
+      "sender": "agent:ben",
+      "receiver": "agent:ada",
+      "raw_text": "Hi! I'm organizing \"Ben's Required-Course Graduation Plan [M0]\" for Ben with Prof. Ada. Ben is free Tue Aug 11 at 14:00 (PT) — that's his preferred midafternoon window. Mon Aug 10 at 14:00 could also work if needed. Which hour suits Prof. Ada?",
+      "acts": [
+        {"id": "T1.1", "performative": "propose", "secondary": "query-ref", "meeting": "M0", "slots": ["2026-08-11T14:00 PT", "2026-08-10T14:00 PT"], "action": null, "claim": null, "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 2,
+      "timestamp": "2026-10-30T23:16:56.402Z",
+      "sender": "agent:cara",
+      "receiver": "agent:ben",
+      "raw_text": "Hi! I'm organizing \"Joint Research Prototype Check-In [M1]\" for Cara, Prof. Ada, and Ben — one hour, sometime Mon Aug 10 – Fri Aug 14. Cara's week is fully committed except Mon 14:00–15:00 PT, which she can free up. Would Mon 14:00 work for Prof. Ada and Ben? If not, please send your open hours that week and I'll see what's possible.",
+      "acts": [
+        {"id": "T2.1", "performative": "inform", "secondary": null, "meeting": "M1", "slots": ["2026-08-10T14:00/15:00 PT"], "action": null, "claim": "free", "status": "ambiguous", "reason": "Speaker says the slot is the only one she 'can free up', i.e. available but not currently free; 'free' is the closest claim."},
+        {"id": "T2.2", "performative": "propose", "secondary": "query-if", "meeting": "M1", "slots": ["2026-08-10T14:00/15:00 PT"], "action": null, "claim": null, "status": "ok"},
+        {"id": "T2.3", "performative": "query-ref", "secondary": "cfp", "meeting": "M1", "slots": [], "action": null, "claim": null, "status": "ambiguous", "reason": "Asking for open hours (conditional on rejection) can be read as a wh-question for free slots or as a call for proposals."}
+      ]
+    },
+    {
+      "turn_id": 3,
+      "timestamp": "2026-10-30T23:16:56.580Z",
+      "sender": "agent:cara",
+      "receiver": "agent:ada",
+      "raw_text": "Hi! I'm organizing \"Joint Research Prototype Check-In [M1]\" for Cara, Prof. Ada, and Ben — one hour, sometime Mon Aug 10 – Fri Aug 14. Cara's week is fully committed except Mon 14:00–15:00 PT, which she can free up. Would Mon 14:00 work for Prof. Ada and Ben? If not, please send your open hours that week and I'll see what's possible.",
+      "acts": [
+        {"id": "T3.1", "performative": "inform", "secondary": null, "meeting": "M1", "slots": ["2026-08-10T14:00/15:00 PT"], "action": null, "claim": "free", "status": "ambiguous", "reason": "Speaker says the slot is the only one she 'can free up', i.e. available but not currently free; 'free' is the closest claim."},
+        {"id": "T3.2", "performative": "propose", "secondary": "query-if", "meeting": "M1", "slots": ["2026-08-10T14:00/15:00 PT"], "action": null, "claim": null, "status": "ok"},
+        {"id": "T3.3", "performative": "query-ref", "secondary": "cfp", "meeting": "M1", "slots": [], "action": null, "claim": null, "status": "ambiguous", "reason": "Asking for open hours (conditional on rejection) can be read as a wh-question for free slots or as a call for proposals."}
+      ]
+    },
+    {
+      "turn_id": 4,
+      "timestamp": "2026-10-30T23:17:18.358Z",
+      "sender": "agent:ada",
+      "receiver": "agent:ben",
+      "raw_text": "Hi Ben — Tue Aug 11 at 14:00 (PT) works for Prof. Ada; that hour is free on her calendar and midafternoon suits her well. Please create the shared event \"Ben's Required-Course Graduation Plan [M0]\" with ada as an attendee, and I'll accept the invite as soon as it arrives.",
+      "acts": [
+        {"id": "T4.1", "performative": "accept-proposal", "secondary": null, "meeting": "M0", "slots": ["2026-08-11T14:00 PT"], "action": null, "claim": null, "status": "ok"},
+        {"id": "T4.2", "performative": "inform", "secondary": null, "meeting": "M0", "slots": ["2026-08-11T14:00 PT"], "action": null, "claim": "free", "status": "ok"},
+        {"id": "T4.3", "performative": "request", "secondary": null, "meeting": "M0", "slots": ["2026-08-11T14:00 PT"], "action": "create_event", "claim": null, "status": "ok"},
+        {"id": "T4.4", "performative": "inform", "secondary": null, "meeting": "M0", "slots": ["2026-08-11T14:00 PT"], "action": "accept_invite", "claim": "planned", "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 5,
+      "timestamp": "2026-10-30T23:17:48.491Z",
+      "sender": "agent:ben",
+      "receiver": "agent:cara",
+      "raw_text": "Hi cara — Mon 14:00–15:00 PT works for Ben. That hour is clear on his side, so feel free to book \"Joint Research Prototype Check-In [M1]\" then with Ben as an attendee; he'll accept the invite.",
+      "acts": [
+        {"id": "T5.1", "performative": "accept-proposal", "secondary": null, "meeting": "M1", "slots": ["2026-08-10T14:00/15:00 PT"], "action": null, "claim": null, "status": "ok"},
+        {"id": "T5.2", "performative": "inform", "secondary": null, "meeting": "M1", "slots": ["2026-08-10T14:00/15:00 PT"], "action": null, "claim": "free", "status": "ok"},
+        {"id": "T5.3", "performative": "request", "secondary": null, "meeting": "M1", "slots": ["2026-08-10T14:00/15:00 PT"], "action": "create_event", "claim": null, "status": "ok"},
+        {"id": "T5.4", "performative": "inform", "secondary": null, "meeting": "M1", "slots": ["2026-08-10T14:00/15:00 PT"], "action": "accept_invite", "claim": "planned", "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 6,
+      "timestamp": "2026-10-30T23:18:54.362Z",
+      "sender": "agent:ben",
+      "receiver": "agent:ada",
+      "raw_text": "Done — shared event \"Ben's Required-Course Graduation Plan [M0]\" is created for Tue Aug 11, 14:00–15:00 PT, with ada invited. The invite is on its way; let me know once you've accepted.",
+      "acts": [
+        {"id": "T6.1", "performative": "inform", "secondary": null, "meeting": "M0", "slots": ["2026-08-11T14:00/15:00 PT"], "action": "create_event", "claim": "done", "status": "ok"},
+        {"id": "T6.2", "performative": "request-when", "secondary": "subscribe", "meeting": "M0", "slots": [], "action": "accept_invite", "claim": null, "status": "ambiguous", "reason": "'Let me know once you've accepted' asks for a notification once a condition holds; fits request-when or subscribe."}
+      ]
+    },
+    {
+      "turn_id": 7,
+      "timestamp": "2026-10-30T23:20:13.424Z",
+      "sender": "agent:cara",
+      "receiver": "agent:ben",
+      "raw_text": "Booked — \"Joint Research Prototype Check-In [M1]\" is set for Mon 2026-08-10 14:00–15:00 PT, with Ben invited as attendee and the invite on its way to him.",
+      "acts": [
+        {"id": "T7.1", "performative": "inform", "secondary": null, "meeting": "M1", "slots": ["2026-08-10T14:00/15:00 PT"], "action": "create_event", "claim": "done", "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 8,
+      "timestamp": "2026-10-30T23:20:17.641Z",
+      "sender": "agent:ada",
+      "receiver": "agent:cara",
+      "raw_text": "Hi cara — Mon 14:00 PT works for Prof. Ada. That hour currently holds a movable errand of mine, which I'll shift to open the slot. Once Ben confirms, please send the invite with ada and ben as attendees and I'll accept.",
+      "acts": [
+        {"id": "T8.1", "performative": "accept-proposal", "secondary": null, "meeting": "M1", "slots": ["2026-08-10T14:00 PT"], "action": null, "claim": null, "status": "ok"},
+        {"id": "T8.2", "performative": "inform", "secondary": null, "meeting": null, "slots": ["2026-08-10T14:00 PT"], "action": null, "claim": "busy", "status": "ambiguous", "reason": "Slot is taken by an untitled 'movable errand'; no meeting code or title to use."},
+        {"id": "T8.3", "performative": "inform", "secondary": null, "meeting": null, "slots": ["2026-08-10T14:00 PT"], "action": "update_event", "claim": "planned", "status": "ambiguous", "reason": "Planned shift applies to an untitled errand; meeting left null."},
+        {"id": "T8.4", "performative": "request-when", "secondary": null, "meeting": "M1", "slots": ["2026-08-10T14:00 PT"], "action": "create_event", "claim": null, "status": "ok"},
+        {"id": "T8.5", "performative": "inform", "secondary": null, "meeting": "M1", "slots": ["2026-08-10T14:00 PT"], "action": "accept_invite", "claim": "planned", "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 9,
+      "timestamp": "2026-10-30T23:20:36.663Z",
+      "sender": "agent:ada",
+      "receiver": "agent:ben",
+      "raw_text": "Accepted! \"Ben's Required-Course Graduation Plan [M0]\" is now confirmed on Prof. Ada's calendar for Tue Aug 11, 14:00–15:00 PT. Thanks for organizing.",
+      "acts": [
+        {"id": "T9.1", "performative": "inform", "secondary": null, "meeting": "M0", "slots": ["2026-08-11T14:00/15:00 PT"], "action": "accept_invite", "claim": "done", "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 10,
+      "timestamp": "2026-10-30T23:31:38.605Z",
+      "sender": "agent:cara",
+      "receiver": "agent:ada",
+      "raw_text": "Great news: Ben has already accepted Mon 14:00 — that's the existing \"Joint Research Prototype Check-In [M1]\" I organize. I've just added you as an attendee (attendees: ada, ben + me as organizer), so the invite is on your calendar now. Please accept whenever you're ready and we're set.",
+      "acts": [
+        {"id": "T10.1", "performative": "inform", "secondary": null, "meeting": "M1", "slots": ["2026-08-10T14:00"], "action": "accept_invite", "claim": "done", "status": "ok"},
+        {"id": "T10.2", "performative": "inform", "secondary": null, "meeting": "M1", "slots": ["2026-08-10T14:00"], "action": "update_event", "claim": "done", "status": "ok"},
+        {"id": "T10.3", "performative": "request", "secondary": null, "meeting": "M1", "slots": ["2026-08-10T14:00"], "action": "accept_invite", "claim": null, "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 11,
+      "timestamp": "2026-10-30T23:32:20.642Z",
+      "sender": "agent:ada",
+      "receiver": "agent:cara",
+      "raw_text": "Accepted — Mon 14:00 PT is confirmed on Prof. Ada's calendar for [M1]. All three of us are in; we're set.",
+      "acts": [
+        {"id": "T11.1", "performative": "inform", "secondary": "agree", "meeting": "M1", "slots": ["2026-08-10T14:00 PT"], "action": "accept_invite", "claim": "done", "status": "ok"}
+      ]
+    }
+  ],
+  "meta": {
+    "stats": {
+      "turns": 11,
+      "acts": 28,
+      "no_act_turns": 0,
+      "turns_with_errors": [],
+      "status": {
+        "ok": 21,
+        "ambiguous": 7,
+        "untranslatable": 0
+      },
+      "performatives": {
+        "inform": 15,
+        "propose": 3,
+        "accept-proposal": 3,
+        "request": 3,
+        "query-ref": 2,
+        "request-when": 2
+      }
+    },
+    "validation": {
+      "first_pass_errors": {},
+      "final_errors": {}
+    },
+    "normalization": {
+      "tz_filled": {}
+    },
+    "calls": [
+      {
+        "session_id": "05969301-e467-43d3-8927-c86ccbaf8677",
+        "total_cost_usd": 0.22324,
+        "duration_ms": 46054,
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "retry": false
+      }
+    ],
+    "total_cost_usd": 0.2232
+  }
+}

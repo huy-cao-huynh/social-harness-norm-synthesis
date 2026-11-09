@@ -50,6 +50,28 @@ def _content_text(content) -> str:
     return "".join(part.get("text", "") for part in content if part.get("type") == "text")
 
 
+# Delivered-outcome kinds: "sent" (current moltzap), "certified" (legacy moltzap-bench logs).
+_DELIVERED = {"sent", "certified"}
+
+
+def _outbound(rec: dict) -> Optional[dict]:
+    """Normalize an outbound record (current or legacy shape); None if not delivered."""
+    outcome = rec.get("outcome", {})
+    if outcome.get("kind") not in _DELIVERED:
+        return None
+    if "input" in rec:  # current: {input: {to, text}, outcome: {postIds: [...]}}
+        to, text = rec["input"]["to"], rec["input"]["text"]
+    else:  # legacy: {to, content: [...], outcome: {postId}}
+        to, text = rec["to"], _content_text(rec.get("content", []))
+    post_ids = outcome.get("postIds") or ([outcome["postId"]] if outcome.get("postId") else [])
+    return {"to": to, "text": text, "post_ids": post_ids}
+
+
+def _inbound(rec: dict) -> dict:
+    """Inbound message body: current shape nests it under item, legacy has it top-level."""
+    return rec["item"]["message"] if "item" in rec else rec["message"]
+
+
 def _receiver(ids: List[str]) -> Receiver:
     normed = [normalize_agent(r) for r in ids]
     return normed[0] if len(normed) == 1 else normed
@@ -66,13 +88,14 @@ def parse_moltzap(path: Path, local_agent: Optional[str] = None) -> List[dict]:
             kind = rec.get("kind")
             if kind == "outbound":
                 # Only messages that were actually delivered count as turns.
-                if rec.get("outcome", {}).get("kind") != "sent":
+                out = _outbound(rec)
+                if out is None:
                     continue
                 sender = local
-                receiver = normalize_agent(rec["input"]["to"])
-                text = rec["input"]["text"]
+                receiver = normalize_agent(out["to"])
+                text = out["text"]
             elif kind == "inbound":
-                msg = rec["item"]["message"]
+                msg = _inbound(rec)
                 sender = normalize_agent(msg["sender"])
                 receiver = local
                 text = _content_text(msg.get("content", []))
@@ -97,18 +120,19 @@ def parse_moltzap_society(logs_dir: Path) -> List[dict]:
                     continue
                 rec = json.loads(line)
                 if rec.get("kind") == "outbound":
-                    if rec.get("outcome", {}).get("kind") != "sent":
+                    out = _outbound(rec)
+                    if out is None:
                         continue
-                    for post_id in rec["outcome"].get("postIds", []):
+                    for post_id in out["post_ids"]:
                         # Outbound is authoritative: overwrite any inbound copy seen first.
                         by_post[post_id] = {
                             "timestamp": rec["at"],
                             "sender": local,
-                            "receiver": normalize_agent(rec["input"]["to"]),
-                            "raw_text": rec["input"]["text"],
+                            "receiver": normalize_agent(out["to"]),
+                            "raw_text": out["text"],
                         }
                 elif rec.get("kind") == "inbound":
-                    msg = rec["item"]["message"]
+                    msg = _inbound(rec)
                     by_post.setdefault(msg["postId"], {
                         "timestamp": rec["at"],
                         "sender": normalize_agent(msg["sender"]),
