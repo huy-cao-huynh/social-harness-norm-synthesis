@@ -68,7 +68,7 @@ trace files ──► parser.py ──► turns ──► translator.py ──�
 | `run_translate.py` | CLI; writes each act as one line of JSON |
 | `CONTENT_LANGUAGE.md` | Output format spec |
 | `tests/test_validator.py` | 18 offline tests (no LLM calls) |
-| `outputs/*.acl.json` | Current outputs. `*.fipa.json` files are from the old v1 format, kept for reference only. |
+| `outputs/*.acl.json` | Current outputs (old v1 `*.fipa.json` outputs were removed; they remain in git history) |
 
 ## Output, per act
 
@@ -100,25 +100,3 @@ validation errors, normalization fills, and per-call cost.
 | Slot timestamps are real dates and times | Backwards or implausible slots |
 | A non-`ok` status has a reason | Whether a claim is true |
 | `secondary` differs from the primary | Vague or missing details in what agents said |
-
-## Measured behaviour (one calendar task, 4 arms, about 116 turns)
-
-- No form errors in any of the last 16 runs, so no retries were needed.
-- Output is about 2–4× the size of the raw messages (the first design was 19×).
-- Marked non-`ok`: 2–25% of acts per run.
-- Agreement between two independent runs, per turn:
-  - same primary performative: 79–100%
-  - primary or secondary overlap: 83–100%
-  - same meeting / action / claim, where acts line up: 93–100%
-- Cost: about $1–2 for all four arms per run.
-
-## Known limitations
-
-- Not recorded: attendee lists, who performs an action, and what an act replies to.
-- The meeting is free text when no code is used ("movable errand" vs null).
-- Whether an act like "I'll accept it" carries the slot is still applied inconsistently.
-  A deterministic copy from sibling acts is the planned fix.
-- Splitting a turn into acts varies a little, e.g. whether a framing sentence like "I'm
-  scheduling M1" becomes its own act.
-- Measured on one calendar task only. Marketplace tasks haven't been tried; they will
-  need their own `action` and `claim` values.

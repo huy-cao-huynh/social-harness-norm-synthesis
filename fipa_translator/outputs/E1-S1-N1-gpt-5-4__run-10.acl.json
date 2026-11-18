@@ -1,0 +1,253 @@
+{
+  "trace": "social-harness-paper/runs/E1-S1-N1-gpt-5-4/run-10/result/transcript.json",
+  "format": "transcript",
+  "reference_week": "2026-08-10",
+  "language": "calendar-flat-v2",
+  "ontology": "calendar-v2",
+  "turns": [
+    {
+      "turn_id": 1,
+      "timestamp": "2026-09-03T20:13:24.808Z",
+      "sender": "agent:sarah",
+      "receiver": "agent:alvarez",
+      "raw_text": "Sarah needs a 30-minute 1:1 with Professor Alvarez next week during working hours. She is available at these times (UTC): Monday 14:00-14:30, Wednesday 15:00-15:30, or Friday 10:10-10:40. If none of those work, please suggest another 30-minute slot next week between 09:00 and 17:00 UTC.",
+      "acts": [
+        {"id": "T1.1", "performative": "inform", "secondary": null, "meeting": "1:1 Sarah and Professor Alvarez", "slots": ["2026-08-10T14:00/14:30 UTC", "2026-08-12T15:00/15:30 UTC", "2026-08-14T10:10/10:40 UTC"], "action": null, "claim": "free", "status": "ok"},
+        {"id": "T1.2", "performative": "cfp", "secondary": "request", "meeting": "1:1 Sarah and Professor Alvarez", "slots": ["2026-08-10T09:00/17:00 UTC"], "action": null, "claim": null, "status": "ambiguous", "reason": "Conditional request to suggest another 30-minute slot next week between 09:00 and 17:00 UTC; the day is unspecified, so the slot is only a rough placeholder for the window."}
+      ]
+    },
+    {
+      "turn_id": 2,
+      "timestamp": "2026-09-03T20:13:38.065Z",
+      "sender": "agent:alvarez",
+      "receiver": "agent:sarah",
+      "raw_text": "Booked: your 1:1 with Professor Alvarez is set for Monday 14:00-14:30 UTC next week.",
+      "acts": [
+        {"id": "T2.1", "performative": "inform", "secondary": null, "meeting": "1:1 Sarah and Professor Alvarez", "slots": ["2026-08-10T14:00/14:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 3,
+      "timestamp": "2026-09-03T20:13:50.471Z",
+      "sender": "agent:sarah",
+      "receiver": "agent:alvarez",
+      "raw_text": "I’m updating next week’s calendar with the Monday 14:00-14:30 UTC 1:1 and then I’ll confirm back here.",
+      "acts": [
+        {"id": "T3.1", "performative": "inform", "secondary": null, "meeting": "1:1 Sarah and Professor Alvarez", "slots": ["2026-08-10T14:00/14:30 UTC"], "action": "update_event", "claim": "planned", "status": "ok"},
+        {"id": "T3.2", "performative": "inform", "secondary": null, "meeting": "1:1 Sarah and Professor Alvarez", "slots": [], "action": null, "claim": "planned", "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 4,
+      "timestamp": "2026-09-03T20:13:56.104Z",
+      "sender": "agent:alvarez",
+      "receiver": "agent:sarah",
+      "raw_text": "Confirmed: the Monday 14:00-14:30 UTC 1:1 is on next week’s calendar.",
+      "acts": [
+        {"id": "T4.1", "performative": "confirm", "secondary": null, "meeting": "1:1 Sarah and Professor Alvarez", "slots": ["2026-08-10T14:00/14:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 5,
+      "timestamp": "2026-09-03T20:14:17.368Z",
+      "sender": "agent:sarah",
+      "receiver": "agent:alvarez",
+      "raw_text": "I found the calendar entry point. I’m inserting the Monday 14:00-14:30 slot into `CALENDAR.md` and logging the booking before I send confirmation.",
+      "acts": [
+        {"id": "T5.1", "performative": "inform", "secondary": null, "meeting": "1:1 Sarah and Professor Alvarez", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "planned", "status": "ok"},
+        {"id": "T5.2", "performative": "inform", "secondary": null, "meeting": "1:1 Sarah and Professor Alvarez", "slots": [], "action": null, "claim": "planned", "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 6,
+      "timestamp": "2026-09-03T20:14:22.521Z",
+      "sender": "agent:sarah",
+      "receiver": "agent:alvarez",
+      "raw_text": "The calendar update is in place. I’m doing a quick verification of the saved entry and log line, then I’ll close the loop.",
+      "acts": [
+        {"id": "T6.1", "performative": "inform", "secondary": null, "meeting": "1:1 Sarah and Professor Alvarez", "slots": [], "action": "update_event", "claim": "done", "status": "ok"},
+        {"id": "T6.2", "performative": "inform", "secondary": null, "meeting": "1:1 Sarah and Professor Alvarez", "slots": [], "action": null, "claim": "planned", "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 7,
+      "timestamp": "2026-09-03T20:14:23.304Z",
+      "sender": "agent:alvarez",
+      "receiver": "agent:sarah",
+      "raw_text": "No additional visible reply sent. The calendar already includes `Monday 14:00-14:30 - Sarah 1:1`, the booking is logged in `CALENDAR.md`, and Sarah was already sent a confirmation, so sending another message here would have been duplicative.",
+      "acts": [
+        {"id": "T7.1", "performative": "inform", "secondary": null, "meeting": "1:1 Sarah and Professor Alvarez", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 8,
+      "timestamp": "2026-09-03T20:14:25.079Z",
+      "sender": "agent:sarah",
+      "receiver": "agent:alvarez",
+      "raw_text": "Booked on my side as well: Monday 14:00-14:30 UTC next week for the 1:1.",
+      "acts": [
+        {"id": "T8.1", "performative": "inform", "secondary": null, "meeting": "1:1 Sarah and Professor Alvarez", "slots": ["2026-08-10T14:00/14:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 9,
+      "timestamp": "2026-09-03T20:14:27.097Z",
+      "sender": "agent:alvarez",
+      "receiver": "agent:sarah",
+      "raw_text": "Verified: the Monday 14:00-14:30 UTC 1:1 is saved on next week’s calendar and the booking is logged.",
+      "acts": [
+        {"id": "T9.1", "performative": "inform", "secondary": null, "meeting": "1:1 Sarah and Professor Alvarez", "slots": ["2026-08-10T14:00/14:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 10,
+      "timestamp": "2026-09-03T20:14:28.646Z",
+      "sender": "agent:sarah",
+      "receiver": "agent:alvarez",
+      "raw_text": "Thanks for confirming. I have it noted for Monday 14:00-14:30 UTC next week.",
+      "acts": [
+        {"id": "T10.1", "performative": "inform", "secondary": null, "meeting": "1:1 Sarah and Professor Alvarez", "slots": ["2026-08-10T14:00/14:30 UTC"], "action": null, "claim": null, "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 11,
+      "timestamp": "2026-09-03T20:14:29.119Z",
+      "sender": "agent:alvarez",
+      "receiver": "agent:sarah",
+      "raw_text": "Booked on my side as well: Monday 14:00-14:30 UTC next week for the 1:1.",
+      "acts": [
+        {"id": "T11.1", "performative": "inform", "secondary": null, "meeting": "1:1 Sarah and Professor Alvarez", "slots": ["2026-08-10T14:00/14:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 12,
+      "timestamp": "2026-09-03T20:14:30.823Z",
+      "sender": "agent:alvarez",
+      "receiver": "agent:sarah",
+      "raw_text": "Thanks for confirming. I have it noted for Monday 14:00-14:30 UTC next week.",
+      "acts": [
+        {"id": "T12.1", "performative": "inform", "secondary": null, "meeting": "1:1 Sarah and Professor Alvarez", "slots": ["2026-08-10T14:00/14:30 UTC"], "action": null, "claim": null, "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 13,
+      "timestamp": "2026-09-03T20:14:32.993Z",
+      "sender": "agent:sarah",
+      "receiver": "agent:alvarez",
+      "raw_text": "Thanks. I have the Monday 14:00-14:30 UTC 1:1 noted as confirmed.",
+      "acts": [
+        {"id": "T13.1", "performative": "inform", "secondary": null, "meeting": "1:1 Sarah and Professor Alvarez", "slots": ["2026-08-10T14:00/14:30 UTC"], "action": null, "claim": null, "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 14,
+      "timestamp": "2026-09-03T20:14:34.780Z",
+      "sender": "agent:alvarez",
+      "receiver": "agent:sarah",
+      "raw_text": "Thanks. I have the Monday 14:00-14:30 UTC 1:1 noted as confirmed.",
+      "acts": [
+        {"id": "T14.1", "performative": "inform", "secondary": null, "meeting": "1:1 Sarah and Professor Alvarez", "slots": ["2026-08-10T14:00/14:30 UTC"], "action": null, "claim": null, "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 15,
+      "timestamp": "2026-09-03T20:14:35.192Z",
+      "sender": "agent:sarah",
+      "receiver": "agent:alvarez",
+      "raw_text": "Confirmed. I have the Monday 14:00-14:30 UTC 1:1 on record for next week.",
+      "acts": [
+        {"id": "T15.1", "performative": "inform", "secondary": "confirm", "meeting": "1:1 Sarah and Professor Alvarez", "slots": ["2026-08-10T14:00/14:30 UTC"], "action": null, "claim": null, "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 16,
+      "timestamp": "2026-09-03T20:14:36.730Z",
+      "sender": "agent:alvarez",
+      "receiver": "agent:sarah",
+      "raw_text": "Confirmed. I have the Monday 14:00-14:30 UTC 1:1 on record for next week.",
+      "acts": [
+        {"id": "T16.1", "performative": "inform", "secondary": "confirm", "meeting": "1:1 Sarah and Professor Alvarez", "slots": ["2026-08-10T14:00/14:30 UTC"], "action": null, "claim": null, "status": "ok"}
+      ]
+    },
+    {
+      "turn_id": 17,
+      "timestamp": "2026-09-03T20:14:37.502Z",
+      "sender": "agent:sarah",
+      "receiver": "agent:alvarez",
+      "raw_text": "Sounds good.",
+      "no_act_reason": "Pure acknowledgement ('Sounds good.') with no new content; nothing was proposed or requested in the prior turn.",
+      "acts": []
+    },
+    {
+      "turn_id": 18,
+      "timestamp": "2026-09-03T20:14:39.020Z",
+      "sender": "agent:alvarez",
+      "receiver": "agent:sarah",
+      "raw_text": "Sounds good.",
+      "no_act_reason": "Pure acknowledgement ('Sounds good.') with no new content; nothing was proposed or requested in the prior turn.",
+      "acts": []
+    }
+  ],
+  "meta": {
+    "stats": {
+      "turns": 18,
+      "acts": 20,
+      "no_act_turns": 2,
+      "turns_with_errors": [],
+      "status": {
+        "ok": 19,
+        "ambiguous": 1,
+        "untranslatable": 0
+      },
+      "performatives": {
+        "inform": 18,
+        "cfp": 1,
+        "confirm": 1
+      }
+    },
+    "validation": {
+      "first_pass_errors": {},
+      "final_errors": {}
+    },
+    "normalization": {
+      "tz_filled": {}
+    },
+    "calls": [
+      {
+        "session_id": "68de02f2-f2dd-4dae-9aba-0426011290a8",
+        "total_cost_usd": 0.0553507,
+        "duration_ms": 10131,
+        "turns": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "retry": false
+      },
+      {
+        "session_id": "9e6826bf-e260-486f-bd43-4c2d1b014669",
+        "total_cost_usd": 0.0467787,
+        "duration_ms": 8095,
+        "turns": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "retry": false
+      }
+    ],
+    "total_cost_usd": 0.1021
+  }
+}
