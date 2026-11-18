@@ -70,18 +70,3 @@ left alone. Every fill is logged in `meta.normalization.tz_filled`.
 Turns that fail are relabelled once. The retry prompt says not to change the translation
 to make the agents look consistent. Acts that still fail keep their raw labels and are
 marked `untranslatable`. First-pass and final errors are logged in `meta.validation`.
-
-## Known, accepted losses
-
-- Attendee lists aren't recorded, so disagreements about who is in a meeting show only
-  through the performatives (e.g. a `refuse` of `update_event`).
-- Who performs an action isn't recorded. A request implies the receiver; an inform or
-  agree implies the sender.
-- What an act replies to isn't recorded. It can mostly be rebuilt from sender, receiver,
-  meeting and slots.
-
-## Note on FIPA conformance
-
-A FIPA ACL message has exactly one performative. `performative` alone is that FIPA
-performative. `secondary` is an annotation added on top, so that indirect speech acts
-are recorded instead of being forced into one label.
