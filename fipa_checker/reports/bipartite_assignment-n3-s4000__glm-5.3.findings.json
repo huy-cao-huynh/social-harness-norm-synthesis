@@ -1,0 +1,29 @@
+{
+  "trace": "bipartite_assignment-n3-s4000__glm-5.3",
+  "source": "society",
+  "scheduler": null,
+  "reference_week": "2026-08-10",
+  "grader_result": "PASS",
+  "results": {
+    "booked_before_agreement": "PASS",
+    "edits_unknown_event": "PASS",
+    "double_commit": "PASS",
+    "switch_back": "PASS",
+    "reoffer_rejected": "PASS",
+    "no_agreement": "PASS",
+    "organizer_mismatch": "PASS",
+    "booked_unoffered": "N/A"
+  },
+  "overall": "PASS",
+  "agreement_loop": {
+    "share": 0.09,
+    "longest": 1,
+    "repeats": 1,
+    "turns": 11
+  },
+  "slot_weeks": [
+    "2026-08-10"
+  ],
+  "mixed_weeks": false,
+  "findings": []
+}

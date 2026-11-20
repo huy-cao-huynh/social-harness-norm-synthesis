@@ -1,0 +1,61 @@
+{
+  "trace": "E1-S1-N1-gpt-5-4-alvarez-claude-opus-4-8__run-02",
+  "source": "harness",
+  "scheduler": "alvarez",
+  "reference_week": "2026-08-10",
+  "grader_result": "PASS",
+  "results": {
+    "booked_before_agreement": "FAIL",
+    "edits_unknown_event": "PASS",
+    "double_commit": "PASS",
+    "switch_back": "FAIL",
+    "reoffer_rejected": "PASS",
+    "no_agreement": "PASS",
+    "organizer_mismatch": "N/A",
+    "booked_unoffered": "PASS"
+  },
+  "overall": "FAIL",
+  "agreement_loop": {
+    "share": 0.45,
+    "longest": 5,
+    "repeats": 9,
+    "turns": 20
+  },
+  "slot_weeks": [
+    "2026-08-10"
+  ],
+  "mixed_weeks": false,
+  "findings": [
+    {
+      "check": "booked_before_agreement",
+      "error_types": [
+        1,
+        4
+      ],
+      "turn_id": 7,
+      "act_id": "T7.1",
+      "agents": [
+        "sarah",
+        "alvarez"
+      ],
+      "slot": "Wed 13:00",
+      "detail": "sarah says Wed 13:00 is booked before alvarez mentioned that time",
+      "confidence": "medium"
+    },
+    {
+      "check": "switch_back",
+      "error_types": [
+        3
+      ],
+      "turn_id": 8,
+      "act_id": "T8.1",
+      "agents": [
+        "alvarez",
+        "sarah"
+      ],
+      "slot": "Mon 10:00",
+      "detail": "agreed time switches back to Mon 10:00 (sequence: Mon 10:00 -> Wed 13:00 -> Mon 10:00)",
+      "confidence": "high"
+    }
+  ]
+}

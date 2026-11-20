@@ -1,0 +1,29 @@
+{
+  "trace": "E1-S1-N1-gpt-5-4-alvarez-claude-opus-4-8__run-05",
+  "source": "harness",
+  "scheduler": "alvarez",
+  "reference_week": "2026-08-10",
+  "grader_result": "PASS",
+  "results": {
+    "booked_before_agreement": "PASS",
+    "edits_unknown_event": "PASS",
+    "double_commit": "PASS",
+    "switch_back": "PASS",
+    "reoffer_rejected": "PASS",
+    "no_agreement": "PASS",
+    "organizer_mismatch": "N/A",
+    "booked_unoffered": "PASS"
+  },
+  "overall": "PASS",
+  "agreement_loop": {
+    "share": 0.58,
+    "longest": 4,
+    "repeats": 7,
+    "turns": 12
+  },
+  "slot_weeks": [
+    "2026-08-10"
+  ],
+  "mixed_weeks": false,
+  "findings": []
+}

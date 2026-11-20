@@ -20,6 +20,8 @@ from . import ontology as O
 from .schema import SCHEMA
 from .validator import act_id, format_slot, validate
 
+# Correct for society-traces only; social-harness runs mean 2026-09-07.
+# See "Known issues" in README.md.
 REFERENCE_WEEK = "2026-08-10"
 DEFAULT_BATCH = 12
 

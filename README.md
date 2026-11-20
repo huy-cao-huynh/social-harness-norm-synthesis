@@ -5,7 +5,7 @@ flat calendar ontology. The output is research data for building error checkers.
 
 > **Scope.** The translator records *what each message says*. It never judges whether
 > the agents behaved sensibly. Protocol violations, contradictions, and claims that don't
-> match the real calendar are left for a separate evaluator, which hasn't been built yet.
+> match the real calendar are left to a separate evaluator: see [fipa_checker/](fipa_checker/README.md).
 
 ## Quick start
 
@@ -100,3 +100,42 @@ validation errors, normalization fills, and per-call cost.
 | Slot timestamps are real dates and times | Backwards or implausible slots |
 | A non-`ok` status has a reason | Whether a claim is true |
 | `secondary` differs from the primary | Vague or missing details in what agents said |
+
+Behaviour checks live in [fipa_checker/](fipa_checker/README.md).
+
+## Known issues
+
+### One reference week for every trace
+
+`REFERENCE_WEEK` (`2026-08-10`, in `translator.py`) is used for every trace unless
+`--ref-week` is passed.
+
+- **society-traces:** this week is correct, because the task input sets
+  `weekStart: 2026-08-10`.
+- **social-harness:** this week is wrong. Personas only say "next week", and the runs took
+  place on 2026-09-03/04, so the intended week is **2026-09-07 to 2026-09-11**.
+
+**Effect on existing social-harness outputs:**
+- Bare weekdays ("Monday") were dated Aug 10–14: four weeks early, but with the right
+  weekday and time.
+- Explicit dates written by agents ("Sep 7", "2026-09-07") were kept as written. In
+  traces where agents wrote explicit dates, the same slot can appear under two
+  different dates. Of the current outputs, `E1-S1-N5-gpt-5-4__run-04` and
+  `E1-S1-N7-gpt-5-4__run-02` mix two weeks.
+- Only the date part of `slots` is affected. Performatives, actions, claims and meetings
+  are not.
+
+**Fix (not yet applied):**
+1. Set the reference week per trace, automatically. For society-traces, read `weekStart`
+   from the arm's `input.json`. For social-harness, use the Monday after the first
+   message's timestamp. `--ref-week` keeps overriding. Record where the week came from
+   in the output (`reference_week_source`).
+2. Repair existing social-harness outputs without calling the LLM. A one-off script
+   moves slots dated 2026-08-10 to 2026-08-14 forward 28 days, leaves slots already in
+   2026-09-07 to 2026-09-11 alone, and updates `reference_week`. It logs every change in
+   `meta.normalization`, after first confirming that no message in those traces names an
+   August date.
+3. Add tests for the automatic week and for the repair script.
+
+The checkers work around this issue for now. [fipa_checker/README.md](fipa_checker/README.md)
+lists what to change in them once it is fixed.

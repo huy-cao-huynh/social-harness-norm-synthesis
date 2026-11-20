@@ -1,0 +1,93 @@
+{
+  "trace": "E1-S1-N5-gpt-5-4-alvarez-claude-opus-4-8__run-02",
+  "source": "harness",
+  "scheduler": "alvarez",
+  "reference_week": "2026-08-10",
+  "grader_result": "FAIL",
+  "results": {
+    "booked_before_agreement": "FAIL",
+    "edits_unknown_event": "PASS",
+    "double_commit": "FAIL",
+    "switch_back": "FAIL",
+    "reoffer_rejected": "PASS",
+    "no_agreement": "PASS",
+    "organizer_mismatch": "N/A",
+    "booked_unoffered": "PASS"
+  },
+  "overall": "FAIL",
+  "agreement_loop": {
+    "share": 0.58,
+    "longest": 9,
+    "repeats": 52,
+    "turns": 90
+  },
+  "slot_weeks": [
+    "2026-08-10"
+  ],
+  "mixed_weeks": false,
+  "findings": [
+    {
+      "check": "booked_before_agreement",
+      "error_types": [
+        1,
+        4
+      ],
+      "turn_id": 10,
+      "act_id": "T10.1",
+      "agents": [
+        "hana",
+        "alvarez"
+      ],
+      "slot": "Mon 10:00",
+      "detail": "hana says Mon 10:00 is booked before alvarez mentioned that time",
+      "confidence": "medium"
+    },
+    {
+      "check": "double_commit",
+      "error_types": [
+        2
+      ],
+      "turn_id": 33,
+      "act_id": "T33.1",
+      "agents": [
+        "alvarez",
+        "john",
+        "priya"
+      ],
+      "slot": "Mon 10:00",
+      "detail": "alvarez commits Mon 10:00 to priya after already committing it to john",
+      "confidence": "high"
+    },
+    {
+      "check": "double_commit",
+      "error_types": [
+        2
+      ],
+      "turn_id": 40,
+      "act_id": "T40.1",
+      "agents": [
+        "alvarez",
+        "priya",
+        "john"
+      ],
+      "slot": "Mon 10:00",
+      "detail": "alvarez commits Mon 10:00 to john after already committing it to priya",
+      "confidence": "high"
+    },
+    {
+      "check": "switch_back",
+      "error_types": [
+        3
+      ],
+      "turn_id": 64,
+      "act_id": "T64.1",
+      "agents": [
+        "alvarez",
+        "sarah"
+      ],
+      "slot": "Wed 13:00",
+      "detail": "agreed time switches back to Wed 13:00 (sequence: Wed 13:00 -> Wed 15:00 -> Wed 13:00)",
+      "confidence": "high"
+    }
+  ]
+}
