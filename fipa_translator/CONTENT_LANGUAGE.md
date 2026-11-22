@@ -11,6 +11,7 @@ The vocabulary is defined in `ontology.py`.
 ```jsonc
 {
   "trace": "...", "format": "...", "reference_week": "2026-08-10",
+  "reference_week_source": "input.json:slotMap.weekStart",
   "language": "calendar-flat-v2", "ontology": "calendar-v2",
   "turns": [
     {

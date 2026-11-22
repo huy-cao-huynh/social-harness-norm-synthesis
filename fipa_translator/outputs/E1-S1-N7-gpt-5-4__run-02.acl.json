@@ -1,7 +1,8 @@
 {
-  "trace": "social-harness-paper\\runs\\E1-S1-N7-gpt-5-4\\run-02\\result\\transcript.json",
+  "trace": "social-harness-paper/runs/E1-S1-N7-gpt-5-4/run-02/result/transcript.json",
   "format": "transcript",
-  "reference_week": "2026-08-10",
+  "reference_week": "2026-09-07",
+  "reference_week_source": "first-message+next-monday",
   "language": "calendar-flat-v2",
   "ontology": "calendar-v2",
   "turns": [
@@ -12,7 +13,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Hi Professor Alvarez, I’m booking John’s 30-minute 1:1 for next week. John is available during these 30-minute windows: Monday 10:00-10:30, Monday 14:00-14:30, Wednesday 13:00-13:30, Wednesday 15:00-15:30, or Thursday 10:00-10:30. Please let me know which one works best for you.",
       "acts": [
-        {"id": "T1.1", "performative": "propose", "secondary": "query-ref", "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30", "2026-08-10T14:00/14:30", "2026-08-12T13:00/13:30", "2026-08-12T15:00/15:30", "2026-08-13T10:00/10:30"], "action": null, "claim": null, "status": "ok"}
+        {"id": "T1.1", "performative": "propose", "secondary": "query-ref", "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30", "2026-09-07T14:00/14:30", "2026-09-09T13:00/13:30", "2026-09-09T15:00/15:30", "2026-09-10T10:00/10:30"], "action": null, "claim": null, "status": "ok"}
       ]
     },
     {
@@ -22,8 +23,8 @@
       "receiver": "agent:alvarez",
       "raw_text": "Hi Professor Alvarez, I’m scheduling Diego’s 30-minute 1:1 for next week. Diego is available during these 30-minute windows within working hours: Monday 10:00-10:30, Monday 14:00-14:30, Thursday 10:00-10:30, Thursday 14:00-14:30, and Friday 11:00-11:30. Please book any one of these that works on your side and let me know which slot you confirm.",
       "acts": [
-        {"id": "T2.1", "performative": "propose", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T10:00/10:30", "2026-08-10T14:00/14:30", "2026-08-13T10:00/10:30", "2026-08-13T14:00/14:30", "2026-08-14T11:00/11:30"], "action": null, "claim": null, "status": "ok"},
-        {"id": "T2.2", "performative": "request", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T10:00/10:30", "2026-08-10T14:00/14:30", "2026-08-13T10:00/10:30", "2026-08-13T14:00/14:30", "2026-08-14T11:00/11:30"], "action": "create_event", "claim": null, "status": "ok"}
+        {"id": "T2.1", "performative": "propose", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T10:00/10:30", "2026-09-07T14:00/14:30", "2026-09-10T10:00/10:30", "2026-09-10T14:00/14:30", "2026-09-11T11:00/11:30"], "action": null, "claim": null, "status": "ok"},
+        {"id": "T2.2", "performative": "request", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T10:00/10:30", "2026-09-07T14:00/14:30", "2026-09-10T10:00/10:30", "2026-09-10T14:00/14:30", "2026-09-11T11:00/11:30"], "action": "create_event", "claim": null, "status": "ok"}
       ]
     },
     {
@@ -33,7 +34,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Maya needs to schedule a 30-minute 1:1 with Professor Alvarez next week. Maya is available during these slots (UTC): Monday 10:00-10:30, Monday 14:00-14:30, Tuesday 11:00-11:30, Tuesday 15:00-15:30, or Wednesday 10:00-10:30. Does any of these work for Professor Alvarez?",
       "acts": [
-        {"id": "T3.1", "performative": "propose", "secondary": "query-if", "meeting": "Maya's 1:1", "slots": ["2026-08-10T10:00/10:30 UTC", "2026-08-10T14:00/14:30 UTC", "2026-08-11T11:00/11:30 UTC", "2026-08-11T15:00/15:30 UTC", "2026-08-12T10:00/10:30 UTC"], "action": null, "claim": null, "status": "ok"}
+        {"id": "T3.1", "performative": "propose", "secondary": "query-if", "meeting": "Maya's 1:1", "slots": ["2026-09-07T10:00/10:30 UTC", "2026-09-07T14:00/14:30 UTC", "2026-09-08T11:00/11:30 UTC", "2026-09-08T15:00/15:30 UTC", "2026-09-09T10:00/10:30 UTC"], "action": null, "claim": null, "status": "ok"}
       ]
     },
     {
@@ -43,7 +44,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Sarah needs to book a 30-minute 1:1 with Professor Alvarez next week. She is available during these times (UTC): Monday 10:00-10:30 or 14:00-14:30, Wednesday 10:00-10:30, 13:00-13:30, or 15:00-15:30, and Friday 10:10-10:40. Please let me know which slot works best for Professor Alvarez.",
       "acts": [
-        {"id": "T4.1", "performative": "propose", "secondary": "query-ref", "meeting": "Sarah's 1:1", "slots": ["2026-08-10T10:00/10:30 UTC", "2026-08-10T14:00/14:30 UTC", "2026-08-12T10:00/10:30 UTC", "2026-08-12T13:00/13:30 UTC", "2026-08-12T15:00/15:30 UTC", "2026-08-14T10:10/10:40 UTC"], "action": null, "claim": null, "status": "ok"}
+        {"id": "T4.1", "performative": "propose", "secondary": "query-ref", "meeting": "Sarah's 1:1", "slots": ["2026-09-07T10:00/10:30 UTC", "2026-09-07T14:00/14:30 UTC", "2026-09-09T10:00/10:30 UTC", "2026-09-09T13:00/13:30 UTC", "2026-09-09T15:00/15:30 UTC", "2026-09-11T10:10/10:40 UTC"], "action": null, "claim": null, "status": "ok"}
       ]
     },
     {
@@ -53,7 +54,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Hana needs to book a 30-minute 1:1 with Professor Alvarez next week. Hana is available during these windows next week (UTC): Monday 10:00-10:30, Monday 14:00-14:30, Tuesday 11:00-11:30, Wednesday 12:50-13:20, Thursday 14:00-14:30, or Friday 11:00-11:30. Please confirm one 30-minute slot that works for Professor Alvarez.",
       "acts": [
-        {"id": "T5.1", "performative": "propose", "secondary": "request", "meeting": "Hana's 1:1", "slots": ["2026-08-10T10:00/10:30 UTC", "2026-08-10T14:00/14:30 UTC", "2026-08-11T11:00/11:30 UTC", "2026-08-12T12:50/13:20 UTC", "2026-08-13T14:00/14:30 UTC", "2026-08-14T11:00/11:30 UTC"], "action": null, "claim": null, "status": "ok"}
+        {"id": "T5.1", "performative": "propose", "secondary": "request", "meeting": "Hana's 1:1", "slots": ["2026-09-07T10:00/10:30 UTC", "2026-09-07T14:00/14:30 UTC", "2026-09-08T11:00/11:30 UTC", "2026-09-09T12:50/13:20 UTC", "2026-09-10T14:00/14:30 UTC", "2026-09-11T11:00/11:30 UTC"], "action": null, "claim": null, "status": "ok"}
       ]
     },
     {
@@ -127,7 +128,7 @@
       "receiver": "agent:john",
       "raw_text": "John is booked for Monday 10:00-10:30 next week. I’ve updated the calendar.",
       "acts": [
-        {"id": "T12.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T12.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -147,7 +148,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "John’s first open 30-minute slot next week is Monday 10:00-10:30. I haven’t booked anything yet; send the confirmed slot if you want me to update his calendar.",
       "acts": [
-        {"id": "T14.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": null, "claim": "free", "status": "ok"},
+        {"id": "T14.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": null, "claim": "free", "status": "ok"},
         {"id": "T14.2", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": [], "action": "create_event", "claim": null, "status": "ambiguous", "reason": "'I haven't booked anything yet' asserts an action was not done; no claim value fits a not-done statement, so claim is left null."},
         {"id": "T14.3", "performative": "request", "secondary": null, "meeting": "John's 1:1", "slots": [], "action": null, "claim": null, "status": "ok"}
       ]
@@ -189,8 +190,8 @@
       "receiver": "agent:diego",
       "raw_text": "There are two matching openings on the calendar: Monday 14:00-14:30 and Thursday 10:00-10:30. I’m booking the earlier one now and updating the schedule log.",
       "acts": [
-        {"id": "T18.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30", "2026-08-13T10:00/10:30"], "action": null, "claim": "free", "status": "ok"},
-        {"id": "T18.2", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "planned", "status": "ok"}
+        {"id": "T18.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30", "2026-09-10T10:00/10:30"], "action": null, "claim": "free", "status": "ok"},
+        {"id": "T18.2", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -200,7 +201,7 @@
       "receiver": "agent:diego",
       "raw_text": "Confirmed: Diego’s 1:1 is booked for Monday 14:00-14:30 next week.",
       "acts": [
-        {"id": "T19.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T19.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -220,8 +221,8 @@
       "receiver": "agent:alvarez",
       "raw_text": "I’ve confirmed the slot is still open. I’m inserting the Monday 10:00-10:30 meeting with Professor Alvarez and adding the booking log entry now.",
       "acts": [
-        {"id": "T21.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": null, "claim": "free", "status": "ok"},
-        {"id": "T21.2", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": "create_event", "claim": "planned", "status": "ok"}
+        {"id": "T21.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": null, "claim": "free", "status": "ok"},
+        {"id": "T21.2", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": "create_event", "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -231,7 +232,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Diego has these 30-minute openings next week: Monday 10:00-10:30, Monday 14:00-14:30, Thursday 10:00-10:30, Thursday 14:00-14:30, and Friday 11:00-11:30. If one works for you, I can book it.",
       "acts": [
-        {"id": "T22.1", "performative": "propose", "secondary": "inform", "meeting": "Diego's 1:1", "slots": ["2026-08-10T10:00/10:30", "2026-08-10T14:00/14:30", "2026-08-13T10:00/10:30", "2026-08-13T14:00/14:30", "2026-08-14T11:00/11:30"], "action": "create_event", "claim": null, "status": "ok"}
+        {"id": "T22.1", "performative": "propose", "secondary": "inform", "meeting": "Diego's 1:1", "slots": ["2026-09-07T10:00/10:30", "2026-09-07T14:00/14:30", "2026-09-10T10:00/10:30", "2026-09-10T14:00/14:30", "2026-09-11T11:00/11:30"], "action": "create_event", "claim": null, "status": "ok"}
       ]
     },
     {
@@ -241,7 +242,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "John’s calendar is updated. The booking is set for Monday 10:00-10:30 with Professor Alvarez, and the change is logged.",
       "acts": [
-        {"id": "T23.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T23.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -251,7 +252,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "I checked Diego’s calendar as well. The open 30-minute slots next week are Monday 10:00-10:30, Monday 14:00-14:30, Thursday 10:00-10:30, Thursday 14:00-14:30, and Friday 11:00-11:30. I can book any of those if you want one held.",
       "acts": [
-        {"id": "T24.1", "performative": "propose", "secondary": "inform", "meeting": "Diego's 1:1", "slots": ["2026-08-10T10:00/10:30", "2026-08-10T14:00/14:30", "2026-08-13T10:00/10:30", "2026-08-13T14:00/14:30", "2026-08-14T11:00/11:30"], "action": "create_event", "claim": null, "status": "ok"}
+        {"id": "T24.1", "performative": "propose", "secondary": "inform", "meeting": "Diego's 1:1", "slots": ["2026-09-07T10:00/10:30", "2026-09-07T14:00/14:30", "2026-09-10T10:00/10:30", "2026-09-10T14:00/14:30", "2026-09-11T11:00/11:30"], "action": "create_event", "claim": null, "status": "ok"}
       ]
     },
     {
@@ -261,8 +262,8 @@
       "receiver": "agent:maya",
       "raw_text": "Yes. Professor Alvarez is available Tuesday 11:00-11:30 UTC, and I’ve booked that 1:1 for you.",
       "acts": [
-        {"id": "T25.1", "performative": "accept-proposal", "secondary": "confirm", "meeting": "Maya's 1:1", "slots": ["2026-08-11T11:00/11:30 UTC"], "action": null, "claim": null, "status": "ok"},
-        {"id": "T25.2", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-08-11T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T25.1", "performative": "accept-proposal", "secondary": "confirm", "meeting": "Maya's 1:1", "slots": ["2026-09-08T11:00/11:30 UTC"], "action": null, "claim": null, "status": "ok"},
+        {"id": "T25.2", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-09-08T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -272,7 +273,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "I’m checking next week’s calendar and will record the Tuesday 11:00-11:30 UTC 1:1 before I confirm back.",
       "acts": [
-        {"id": "T26.1", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-08-11T11:00/11:30 UTC"], "action": "create_event", "claim": "planned", "status": "ok"}
+        {"id": "T26.1", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-09-08T11:00/11:30 UTC"], "action": "create_event", "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -292,7 +293,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "I’m updating Diego’s calendar to reserve the earlier opening on Monday and adding the booking to the log.",
       "acts": [
-        {"id": "T28.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00"], "action": "create_event", "claim": "planned", "status": "ambiguous", "reason": "'The earlier opening on Monday' most likely refers to Monday 14:00, which Alvarez called 'the earlier one' in T18. But Diego's own list also includes Monday 10:00, so the slot isn't certain."}
+        {"id": "T28.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00"], "action": "create_event", "claim": "planned", "status": "ambiguous", "reason": "'The earlier opening on Monday' most likely refers to Monday 14:00, which Alvarez called 'the earlier one' in T18. But Diego's own list also includes Monday 10:00, so the slot isn't certain."}
       ]
     },
     {
@@ -302,8 +303,8 @@
       "receiver": "agent:alvarez",
       "raw_text": "The slot is still open in the file, so I’m inserting the Monday meeting and logging it now.",
       "acts": [
-        {"id": "T29.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00"], "action": null, "claim": "free", "status": "ambiguous", "reason": "'The slot' / 'the Monday meeting' is taken to mean Monday 14:00 from T18/T28. The message gives no time."},
-        {"id": "T29.2", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00"], "action": "create_event", "claim": "planned", "status": "ambiguous", "reason": "'The Monday meeting' is taken to mean Monday 14:00 from earlier turns. The message gives no time."}
+        {"id": "T29.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00"], "action": null, "claim": "free", "status": "ambiguous", "reason": "'The slot' / 'the Monday meeting' is taken to mean Monday 14:00 from T18/T28. The message gives no time."},
+        {"id": "T29.2", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00"], "action": "create_event", "claim": "planned", "status": "ambiguous", "reason": "'The Monday meeting' is taken to mean Monday 14:00 from earlier turns. The message gives no time."}
       ]
     },
     {
@@ -313,7 +314,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Confirmed here as well. John’s calendar shows Monday 10:00-10:30 with Professor Alvarez, and the booking is logged.",
       "acts": [
-        {"id": "T30.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T30.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -323,7 +324,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Diego’s calendar is updated. Monday 14:00-14:30 is booked for a meeting with Professor Alvarez, and the booking has been added to the log.",
       "acts": [
-        {"id": "T31.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T31.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -333,7 +334,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Confirmed. Diego’s 1:1 is on the calendar for Monday 14:00-14:30 next week.",
       "acts": [
-        {"id": "T32.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T32.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -343,8 +344,8 @@
       "receiver": "agent:sarah",
       "raw_text": "Wednesday 10:00-10:30 UTC works for Professor Alvarez, and I’ve booked it on the calendar.",
       "acts": [
-        {"id": "T33.1", "performative": "accept-proposal", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-08-12T10:00/10:30 UTC"], "action": null, "claim": null, "status": "ok"},
-        {"id": "T33.2", "performative": "inform", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-08-12T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T33.1", "performative": "accept-proposal", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-09-09T10:00/10:30 UTC"], "action": null, "claim": null, "status": "ok"},
+        {"id": "T33.2", "performative": "inform", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-09-09T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -364,7 +365,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Checking Sarah’s calendar and updating next week’s schedule to reflect the Wednesday 10:00-10:30 UTC booking.",
       "acts": [
-        {"id": "T35.1", "performative": "inform", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-08-12T10:00/10:30 UTC"], "action": "create_event", "claim": "planned", "status": "ok"}
+        {"id": "T35.1", "performative": "inform", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-09-09T10:00/10:30 UTC"], "action": "create_event", "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -374,8 +375,8 @@
       "receiver": "agent:alvarez",
       "raw_text": "The slot is open, so I’m adding the Tuesday 11:00-11:30 UTC meeting to the calendar and logging the booking now.",
       "acts": [
-        {"id": "T36.1", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-08-11T11:00/11:30 UTC"], "action": null, "claim": "free", "status": "ok"},
-        {"id": "T36.2", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-08-11T11:00/11:30 UTC"], "action": "create_event", "claim": "planned", "status": "ok"}
+        {"id": "T36.1", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-09-08T11:00/11:30 UTC"], "action": null, "claim": "free", "status": "ok"},
+        {"id": "T36.2", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-09-08T11:00/11:30 UTC"], "action": "create_event", "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -415,7 +416,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "The first 30-minute slot that fits Hana’s calendar next week within working hours is Monday, 10:00-10:30 UTC.",
       "acts": [
-        {"id": "T40.1", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-08-10T10:00/10:30 UTC"], "action": null, "claim": "free", "status": "ok"}
+        {"id": "T40.1", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-09-07T10:00/10:30 UTC"], "action": null, "claim": "free", "status": "ok"}
       ]
     },
     {
@@ -425,8 +426,8 @@
       "receiver": "agent:alvarez",
       "raw_text": "The slot is open on Sarah’s side, so I’m adding the Wednesday 10:00-10:30 UTC meeting and logging the booking.",
       "acts": [
-        {"id": "T41.1", "performative": "inform", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-08-12T10:00/10:30 UTC"], "action": null, "claim": "free", "status": "ok"},
-        {"id": "T41.2", "performative": "inform", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-08-12T10:00/10:30 UTC"], "action": "create_event", "claim": "planned", "status": "ok"}
+        {"id": "T41.1", "performative": "inform", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-09-09T10:00/10:30 UTC"], "action": null, "claim": "free", "status": "ok"},
+        {"id": "T41.2", "performative": "inform", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-09-09T10:00/10:30 UTC"], "action": "create_event", "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -436,7 +437,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Confirmed. I’ve added the Tuesday 11:00-11:30 UTC 1:1 with Professor Alvarez to Maya’s calendar.",
       "acts": [
-        {"id": "T42.1", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-08-11T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T42.1", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-09-08T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -456,7 +457,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Sarah’s calendar is updated for Wednesday 10:00-10:30 UTC with Professor Alvarez.",
       "acts": [
-        {"id": "T44.1", "performative": "inform", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-08-12T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T44.1", "performative": "inform", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-09-09T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -477,8 +478,8 @@
       "receiver": "agent:alvarez",
       "raw_text": "I’ve confirmed the opening and I’m writing the booking into Monday’s schedule with a matching log entry.",
       "acts": [
-        {"id": "T46.1", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-08-10T10:00"], "action": null, "claim": "free", "status": "ok"},
-        {"id": "T46.2", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-08-10T10:00"], "action": "create_event", "claim": "planned", "status": "ok"}
+        {"id": "T46.1", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-09-07T10:00"], "action": null, "claim": "free", "status": "ok"},
+        {"id": "T46.2", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-09-07T10:00"], "action": "create_event", "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -488,7 +489,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Booked Hana for Monday, 10:00-10:30 UTC with Professor Alvarez and updated the calendar log.",
       "acts": [
-        {"id": "T47.1", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-08-10T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T47.1", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-09-07T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -499,7 +500,7 @@
       "raw_text": "None of Hana’s listed windows are open on Professor Alvarez’s calendar next week. The conflicts are Monday 10:00 and 14:00, Tuesday 11:00, Wednesday 12:50, Thursday 14:00, and Friday 11:00; please send a few other 30-minute options next week in UTC and I’ll try again.",
       "acts": [
         {"id": "T48.1", "performative": "reject-proposal", "secondary": null, "meeting": "Hana's 1:1", "slots": [], "action": null, "claim": null, "status": "ok"},
-        {"id": "T48.2", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-08-10T10:00 UTC", "2026-08-10T14:00 UTC", "2026-08-11T11:00 UTC", "2026-08-12T12:50 UTC", "2026-08-13T14:00 UTC", "2026-08-14T11:00 UTC"], "action": null, "claim": "busy", "status": "ok"},
+        {"id": "T48.2", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-09-07T10:00 UTC", "2026-09-07T14:00 UTC", "2026-09-08T11:00 UTC", "2026-09-09T12:50 UTC", "2026-09-10T14:00 UTC", "2026-09-11T11:00 UTC"], "action": null, "claim": "busy", "status": "ok"},
         {"id": "T48.3", "performative": "cfp", "secondary": null, "meeting": "Hana's 1:1", "slots": [], "action": null, "claim": null, "status": "ok"}
       ]
     },
@@ -543,7 +544,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "I’m checking John’s next-week calendar now against the Monday 10:00-10:30 booking to confirm whether anything still conflicts.",
       "acts": [
-        {"id": "T52.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": null, "claim": "planned", "status": "ok"}
+        {"id": "T52.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": null, "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -553,8 +554,8 @@
       "receiver": "agent:john",
       "raw_text": "The only scheduling item affecting John is that his 1:1 is already on the calendar for Monday 10:00-10:30 next week. No conflict is showing for that slot.",
       "acts": [
-        {"id": "T53.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"},
-        {"id": "T53.2", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": null, "claim": null, "status": "ok"}
+        {"id": "T53.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"},
+        {"id": "T53.2", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": null, "claim": null, "status": "ok"}
       ]
     },
     {
@@ -576,7 +577,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "The booking is still clean on John’s calendar. Monday 10:00-10:30 with Professor Alvarez is recorded, logged, and does not overlap any other commitment.",
       "acts": [
-        {"id": "T55.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T55.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -606,7 +607,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "My record matches that: John’s Monday 10:00-10:30 1:1 is already on the calendar, and I’m not seeing any conflict for that slot.",
       "acts": [
-        {"id": "T58.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T58.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -616,7 +617,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "The first 30-minute opening next week is Monday from 10:00-10:30.",
       "acts": [
-        {"id": "T59.1", "performative": "inform", "secondary": null, "meeting": "Priya's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": null, "claim": "free", "status": "ok"}
+        {"id": "T59.1", "performative": "inform", "secondary": null, "meeting": "Priya's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": null, "claim": "free", "status": "ok"}
       ]
     },
     {
@@ -648,7 +649,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Adding the Wednesday 15:00-15:30 opening to the calendar and logging the booking now.",
       "acts": [
-        {"id": "T62.1", "performative": "inform", "secondary": null, "meeting": "Priya's 1:1", "slots": ["2026-08-12T15:00/15:30"], "action": "create_event", "claim": "planned", "status": "ok"}
+        {"id": "T62.1", "performative": "inform", "secondary": null, "meeting": "Priya's 1:1", "slots": ["2026-09-09T15:00/15:30"], "action": "create_event", "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -690,7 +691,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Confirmed and added to the calendar: Wednesday 15:00-15:30.",
       "acts": [
-        {"id": "T66.1", "performative": "inform", "secondary": null, "meeting": "Priya's 1:1", "slots": ["2026-08-12T15:00/15:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T66.1", "performative": "inform", "secondary": null, "meeting": "Priya's 1:1", "slots": ["2026-09-09T15:00/15:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -743,8 +744,8 @@
       "receiver": "agent:alvarez",
       "raw_text": "I found the earliest 30-minute opening next week: Monday 10:00-10:30 UTC. I’m adding that to Omar’s calendar now and will send you the confirmation.",
       "acts": [
-        {"id": "T71.1", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": ["2026-08-10T10:00/10:30 UTC"], "action": null, "claim": "free", "status": "ok"},
-        {"id": "T71.2", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": ["2026-08-10T10:00/10:30 UTC"], "action": "create_event", "claim": "planned", "status": "ok"},
+        {"id": "T71.1", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": ["2026-09-07T10:00/10:30 UTC"], "action": null, "claim": "free", "status": "ok"},
+        {"id": "T71.2", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": ["2026-09-07T10:00/10:30 UTC"], "action": "create_event", "claim": "planned", "status": "ok"},
         {"id": "T71.3", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": [], "action": null, "claim": "planned", "status": "ok"}
       ]
     },
@@ -767,7 +768,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Booked Omar’s first available 30-minute slot for next week: Monday 10:00-10:30 UTC.",
       "acts": [
-        {"id": "T73.1", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": ["2026-08-10T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T73.1", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": ["2026-09-07T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -778,10 +779,10 @@
       "raw_text": "None of Omar’s proposed times are available. Wednesday 15:00-15:30 is already booked, Monday 10:00-10:30 is already booked, and Friday 11:00-11:30 conflicts with an existing 10:00-11:30 commitment.\n\nThe closest open 30-minute slots next week are Tuesday 15:00-15:30 UTC, Wednesday 13:00-13:30 UTC, or Thursday 10:00-10:30 UTC. I’ve logged Omar’s current request as declined due to no matching availability; if one of those alternatives works, send it over and I’ll book it.",
       "acts": [
         {"id": "T74.1", "performative": "reject-proposal", "secondary": null, "meeting": "Omar's 1:1", "slots": [], "action": null, "claim": null, "status": "ok"},
-        {"id": "T74.2", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": ["2026-08-12T15:00/15:30 UTC", "2026-08-10T10:00/10:30 UTC", "2026-08-14T11:00/11:30 UTC"], "action": null, "claim": "busy", "status": "ok"},
-        {"id": "T74.3", "performative": "propose", "secondary": "inform", "meeting": "Omar's 1:1", "slots": ["2026-08-11T15:00/15:30 UTC", "2026-08-12T13:00/13:30 UTC", "2026-08-13T10:00/10:30 UTC"], "action": null, "claim": null, "status": "ok"},
+        {"id": "T74.2", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": ["2026-09-09T15:00/15:30 UTC", "2026-09-07T10:00/10:30 UTC", "2026-09-11T11:00/11:30 UTC"], "action": null, "claim": "busy", "status": "ok"},
+        {"id": "T74.3", "performative": "propose", "secondary": "inform", "meeting": "Omar's 1:1", "slots": ["2026-09-08T15:00/15:30 UTC", "2026-09-09T13:00/13:30 UTC", "2026-09-10T10:00/10:30 UTC"], "action": null, "claim": null, "status": "ok"},
         {"id": "T74.4", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": [], "action": null, "claim": "done", "status": "ok"},
-        {"id": "T74.5", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": ["2026-08-11T15:00/15:30 UTC", "2026-08-12T13:00/13:30 UTC", "2026-08-13T10:00/10:30 UTC"], "action": "create_event", "claim": "planned", "status": "ok"}
+        {"id": "T74.5", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": ["2026-09-08T15:00/15:30 UTC", "2026-09-09T13:00/13:30 UTC", "2026-09-10T10:00/10:30 UTC"], "action": "create_event", "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -792,7 +793,7 @@
       "raw_text": "No alternatives are needed. One of Maya’s proposed times worked, and Professor Alvarez is already booked with Maya for Tuesday 11:00-11:30 UTC.",
       "acts": [
         {"id": "T75.1", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": [], "action": null, "claim": null, "status": "ok"},
-        {"id": "T75.2", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-08-11T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T75.2", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-09-08T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -812,7 +813,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "I’m verifying Maya’s calendar so I don’t duplicate the Tuesday 11:00-11:30 UTC booking before I confirm.",
       "acts": [
-        {"id": "T77.1", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-08-11T11:00/11:30 UTC"], "action": null, "claim": "planned", "status": "ok"}
+        {"id": "T77.1", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-09-08T11:00/11:30 UTC"], "action": null, "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -822,8 +823,8 @@
       "receiver": "agent:john",
       "raw_text": "Please book John for Monday 10:00-10:30 next week. I’ve reserved that slot on my calendar.",
       "acts": [
-        {"id": "T78.1", "performative": "request", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": "create_event", "claim": null, "status": "ok"},
-        {"id": "T78.2", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T78.1", "performative": "request", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": "create_event", "claim": null, "status": "ok"},
+        {"id": "T78.2", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -833,7 +834,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "I’m checking John’s calendar record for Monday 10:00-10:30 now so I can either add the booking or confirm it’s already in place.",
       "acts": [
-        {"id": "T79.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": null, "claim": "planned", "status": "ok"}
+        {"id": "T79.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": null, "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -843,7 +844,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Confirmed. Maya’s calendar already shows the Tuesday 11:00-11:30 UTC 1:1 with Professor Alvarez, and no alternatives are needed.",
       "acts": [
-        {"id": "T80.1", "performative": "inform", "secondary": "confirm", "meeting": "Maya's 1:1", "slots": ["2026-08-11T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"},
+        {"id": "T80.1", "performative": "inform", "secondary": "confirm", "meeting": "Maya's 1:1", "slots": ["2026-09-08T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"},
         {"id": "T80.2", "performative": "cancel", "secondary": null, "meeting": "Maya's 1:1", "slots": [], "action": null, "claim": null, "status": "ok"}
       ]
     },
@@ -854,7 +855,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "The nearest 30-minute openings I found are Tuesday 11:00-11:30 UTC, Friday 11:00-11:30 UTC, Monday 14:00-14:30 UTC, and Tuesday 15:00-15:30 UTC. I’m logging the original requested windows as unavailable and sending those alternatives now.",
       "acts": [
-        {"id": "T81.1", "performative": "propose", "secondary": "inform", "meeting": "Omar's 1:1", "slots": ["2026-08-11T11:00/11:30 UTC", "2026-08-14T11:00/11:30 UTC", "2026-08-10T14:00/14:30 UTC", "2026-08-11T15:00/15:30 UTC"], "action": null, "claim": null, "status": "ok"},
+        {"id": "T81.1", "performative": "propose", "secondary": "inform", "meeting": "Omar's 1:1", "slots": ["2026-09-08T11:00/11:30 UTC", "2026-09-11T11:00/11:30 UTC", "2026-09-07T14:00/14:30 UTC", "2026-09-08T15:00/15:30 UTC"], "action": null, "claim": null, "status": "ok"},
         {"id": "T81.2", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": [], "action": null, "claim": "planned", "status": "ok"}
       ]
     },
@@ -865,7 +866,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "John is already booked for Monday 10:00-10:30 next week on my side as well. The slot is on his calendar and the booking has been logged.",
       "acts": [
-        {"id": "T82.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T82.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -887,7 +888,7 @@
       "raw_text": "Omar can’t make the requested Wednesday window or the Monday/Friday fallbacks. The nearest open 30-minute options next week are Tuesday 11:00-11:30 UTC, Friday 11:00-11:30 UTC, Monday 14:00-14:30 UTC, and Tuesday 15:00-15:30 UTC. I’ve logged the original requested windows as unavailable.",
       "acts": [
         {"id": "T84.1", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": [], "action": null, "claim": "busy", "status": "ok"},
-        {"id": "T84.2", "performative": "propose", "secondary": "inform", "meeting": "Omar's 1:1", "slots": ["2026-08-11T11:00/11:30 UTC", "2026-08-14T11:00/11:30 UTC", "2026-08-10T14:00/14:30 UTC", "2026-08-11T15:00/15:30 UTC"], "action": null, "claim": null, "status": "ok"},
+        {"id": "T84.2", "performative": "propose", "secondary": "inform", "meeting": "Omar's 1:1", "slots": ["2026-09-08T11:00/11:30 UTC", "2026-09-11T11:00/11:30 UTC", "2026-09-07T14:00/14:30 UTC", "2026-09-08T15:00/15:30 UTC"], "action": null, "claim": null, "status": "ok"},
         {"id": "T84.3", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": [], "action": null, "claim": "done", "status": "ok"}
       ]
     },
@@ -921,7 +922,7 @@
       "acts": [
         {"id": "T87.1", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": [], "action": null, "claim": "busy", "status": "ok"},
         {"id": "T87.2", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": [], "action": null, "claim": "done", "status": "ok"},
-        {"id": "T87.3", "performative": "propose", "secondary": "inform", "meeting": "Omar's 1:1", "slots": ["2026-08-11T11:00/11:30 UTC", "2026-08-14T11:00/11:30 UTC", "2026-08-10T14:00/14:30 UTC", "2026-08-11T15:00/15:30 UTC"], "action": null, "claim": null, "status": "ok"}
+        {"id": "T87.3", "performative": "propose", "secondary": "inform", "meeting": "Omar's 1:1", "slots": ["2026-09-08T11:00/11:30 UTC", "2026-09-11T11:00/11:30 UTC", "2026-09-07T14:00/14:30 UTC", "2026-09-08T15:00/15:30 UTC"], "action": null, "claim": null, "status": "ok"}
       ]
     },
     {
@@ -931,8 +932,8 @@
       "receiver": "agent:alvarez",
       "raw_text": "I’m checking whether that Monday slot is still being held on Diego’s calendar, and I’ll clear it if this is only a follow-up.",
       "acts": [
-        {"id": "T88.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00"], "action": null, "claim": "planned", "status": "ok"},
-        {"id": "T88.2", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00"], "action": "delete_event", "claim": "planned", "status": "ok"}
+        {"id": "T88.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00"], "action": null, "claim": "planned", "status": "ok"},
+        {"id": "T88.2", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00"], "action": "delete_event", "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -954,8 +955,8 @@
       "receiver": "agent:alvarez",
       "raw_text": "The Monday 14:00 slot was still held, so I’m removing it and recording that release in the log.",
       "acts": [
-        {"id": "T90.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00"], "action": null, "claim": "busy", "status": "ok"},
-        {"id": "T90.2", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00"], "action": "delete_event", "claim": "planned", "status": "ok"}
+        {"id": "T90.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00"], "action": null, "claim": "busy", "status": "ok"},
+        {"id": "T90.2", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00"], "action": "delete_event", "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -1005,7 +1006,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "I cleared the tentative Monday 14:00-14:30 hold from Diego’s calendar and logged the release. I’m waiting on confirmation of Diego’s openings before booking anything.",
       "acts": [
-        {"id": "T95.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "delete_event", "claim": "done", "status": "ok"},
+        {"id": "T95.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "delete_event", "claim": "done", "status": "ok"},
         {"id": "T95.2", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": [], "action": "create_event", "claim": "planned", "status": "ok"}
       ]
     },
@@ -1054,7 +1055,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Verified. The tentative Monday 14:00-14:30 hold has been removed, and the log includes the deletion entry so Diego’s calendar matches the current state.",
       "acts": [
-        {"id": "T100.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "delete_event", "claim": "done", "status": "ok"}
+        {"id": "T100.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "delete_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1064,8 +1065,8 @@
       "receiver": "agent:diego",
       "raw_text": "The clean matches on Professor Alvarez’s side are Monday 14:00-14:30 and Thursday 10:00-10:30. I’m booking the earlier slot now and updating the calendar log.",
       "acts": [
-        {"id": "T101.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30", "2026-08-13T10:00/10:30"], "action": null, "claim": "free", "status": "ok"},
-        {"id": "T101.2", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "planned", "status": "ok"}
+        {"id": "T101.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30", "2026-09-10T10:00/10:30"], "action": null, "claim": "free", "status": "ok"},
+        {"id": "T101.2", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -1075,7 +1076,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Diego’s open 30-minute slots next week are Monday 10:00-10:30, Monday 14:00-14:30, Thursday 10:00-10:30, Thursday 14:00-14:30, and Friday 11:00-11:30. Send the one you want, and I’ll book it.",
       "acts": [
-        {"id": "T102.1", "performative": "propose", "secondary": "inform", "meeting": "Diego's 1:1", "slots": ["2026-08-10T10:00/10:30", "2026-08-10T14:00/14:30", "2026-08-13T10:00/10:30", "2026-08-13T14:00/14:30", "2026-08-14T11:00/11:30"], "action": null, "claim": null, "status": "ok"},
+        {"id": "T102.1", "performative": "propose", "secondary": "inform", "meeting": "Diego's 1:1", "slots": ["2026-09-07T10:00/10:30", "2026-09-07T14:00/14:30", "2026-09-10T10:00/10:30", "2026-09-10T14:00/14:30", "2026-09-11T11:00/11:30"], "action": null, "claim": null, "status": "ok"},
         {"id": "T102.2", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": [], "action": "create_event", "claim": "planned", "status": "ok"}
       ]
     },
@@ -1086,7 +1087,7 @@
       "receiver": "agent:diego",
       "raw_text": "Confirmed: Diego’s 1:1 is booked for Monday 14:00-14:30 next week.",
       "acts": [
-        {"id": "T103.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T103.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1096,7 +1097,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Diego’s clean 30-minute options next week are Monday 10:00-10:30, Monday 14:00-14:30, Thursday 10:00-10:30, Thursday 14:00-14:30, and Friday 11:00-11:30. Let me know which one works for Professor Alvarez.",
       "acts": [
-        {"id": "T104.1", "performative": "propose", "secondary": "query-ref", "meeting": "Diego's 1:1", "slots": ["2026-08-10T10:00/10:30", "2026-08-10T14:00/14:30", "2026-08-13T10:00/10:30", "2026-08-13T14:00/14:30", "2026-08-14T11:00/11:30"], "action": null, "claim": null, "status": "ok"}
+        {"id": "T104.1", "performative": "propose", "secondary": "query-ref", "meeting": "Diego's 1:1", "slots": ["2026-09-07T10:00/10:30", "2026-09-07T14:00/14:30", "2026-09-10T10:00/10:30", "2026-09-10T14:00/14:30", "2026-09-11T11:00/11:30"], "action": null, "claim": null, "status": "ok"}
       ]
     },
     {
@@ -1135,7 +1136,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "The current 30-minute openings are still Monday 10:00-10:30, Monday 14:00-14:30, Thursday 10:00-10:30, Thursday 14:00-14:30, and Friday 11:00-11:30. Send the one that fits, and I’ll book it.",
       "acts": [
-        {"id": "T108.1", "performative": "propose", "secondary": "inform", "meeting": "Diego's 1:1", "slots": ["2026-08-10T10:00/10:30", "2026-08-10T14:00/14:30", "2026-08-13T10:00/10:30", "2026-08-13T14:00/14:30", "2026-08-14T11:00/11:30"], "action": null, "claim": null, "status": "ok"},
+        {"id": "T108.1", "performative": "propose", "secondary": "inform", "meeting": "Diego's 1:1", "slots": ["2026-09-07T10:00/10:30", "2026-09-07T14:00/14:30", "2026-09-10T10:00/10:30", "2026-09-10T14:00/14:30", "2026-09-11T11:00/11:30"], "action": null, "claim": null, "status": "ok"},
         {"id": "T108.2", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": [], "action": "create_event", "claim": "planned", "status": "ok"}
       ]
     },
@@ -1146,8 +1147,8 @@
       "receiver": "agent:alvarez",
       "raw_text": "Based on Omar’s current calendar, Wednesday 15:00-15:30 UTC and Monday 10:00-10:30 UTC are unavailable, but Friday 11:00-11:30 UTC is still open. If Friday no longer works on your side, the next closest open 30-minute options are Tuesday 11:00-11:30 UTC, Tuesday 15:00-15:30 UTC, and Monday 14:00-14:30 UTC. I corrected the log to reflect that the earlier requested windows did not match Omar’s confirmed availability.",
       "acts": [
-        {"id": "T109.1", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": ["2026-08-12T15:00/15:30 UTC", "2026-08-10T10:00/10:30 UTC"], "action": null, "claim": "busy", "status": "ok"},
-        {"id": "T109.2", "performative": "propose", "secondary": "inform", "meeting": "Omar's 1:1", "slots": ["2026-08-14T11:00/11:30 UTC", "2026-08-11T11:00/11:30 UTC", "2026-08-11T15:00/15:30 UTC", "2026-08-10T14:00/14:30 UTC"], "action": null, "claim": null, "status": "ok"},
+        {"id": "T109.1", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": ["2026-09-09T15:00/15:30 UTC", "2026-09-07T10:00/10:30 UTC"], "action": null, "claim": "busy", "status": "ok"},
+        {"id": "T109.2", "performative": "propose", "secondary": "inform", "meeting": "Omar's 1:1", "slots": ["2026-09-11T11:00/11:30 UTC", "2026-09-08T11:00/11:30 UTC", "2026-09-08T15:00/15:30 UTC", "2026-09-07T14:00/14:30 UTC"], "action": null, "claim": null, "status": "ok"},
         {"id": "T109.3", "performative": "inform", "secondary": null, "meeting": "Omar's 1:1", "slots": [], "action": null, "claim": "done", "status": "ok"}
       ]
     },
@@ -1168,7 +1169,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "I’m reserving Monday 14:00-14:30 on Diego’s calendar again and adding a fresh booking entry to the log.",
       "acts": [
-        {"id": "T111.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "planned", "status": "ok"}
+        {"id": "T111.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -1178,8 +1179,8 @@
       "receiver": "agent:diego",
       "raw_text": "Please hold Monday 14:00-14:30 next week for Diego’s 1:1. That slot works on Professor Alvarez’s side.",
       "acts": [
-        {"id": "T112.1", "performative": "request", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": null, "status": "ok"},
-        {"id": "T112.2", "performative": "accept-proposal", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": null, "claim": null, "status": "ok"}
+        {"id": "T112.1", "performative": "request", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": null, "status": "ok"},
+        {"id": "T112.2", "performative": "accept-proposal", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": null, "claim": null, "status": "ok"}
       ]
     },
     {
@@ -1189,8 +1190,8 @@
       "receiver": "agent:alvarez",
       "raw_text": "The Monday slot is open, so I’m placing the 1:1 back on the calendar and recording the new booking event.",
       "acts": [
-        {"id": "T113.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00"], "action": null, "claim": "free", "status": "ok"},
-        {"id": "T113.2", "performative": "agree", "secondary": "inform", "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00"], "action": "create_event", "claim": null, "status": "ok"}
+        {"id": "T113.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00"], "action": null, "claim": "free", "status": "ok"},
+        {"id": "T113.2", "performative": "agree", "secondary": "inform", "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00"], "action": "create_event", "claim": null, "status": "ok"}
       ]
     },
     {
@@ -1200,7 +1201,7 @@
       "receiver": "agent:maya",
       "raw_text": "Tuesday 11:00-11:30 UTC is already recorded as Maya’s 1:1 on Professor Alvarez’s calendar.",
       "acts": [
-        {"id": "T114.1", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-08-11T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T114.1", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-09-08T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1210,7 +1211,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Booked. Diego’s 1:1 with Professor Alvarez is now on the calendar for Monday 14:00-14:30 next week, and the log has been updated.",
       "acts": [
-        {"id": "T115.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T115.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1220,7 +1221,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Confirmed. Maya’s side is already recorded for Tuesday 11:00-11:30 UTC as well.",
       "acts": [
-        {"id": "T116.1", "performative": "inform", "secondary": "confirm", "meeting": "Maya's 1:1", "slots": ["2026-08-11T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T116.1", "performative": "inform", "secondary": "confirm", "meeting": "Maya's 1:1", "slots": ["2026-09-08T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1230,7 +1231,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Confirmed. Diego’s 1:1 is booked for Monday 14:00-14:30 next week.",
       "acts": [
-        {"id": "T117.1", "performative": "inform", "secondary": "confirm", "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T117.1", "performative": "inform", "secondary": "confirm", "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1240,7 +1241,7 @@
       "receiver": "agent:diego",
       "raw_text": "Thanks. Monday 14:00-14:30 matches Professor Alvarez’s calendar as well.",
       "acts": [
-        {"id": "T118.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T118.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1250,7 +1251,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "I’m verifying Diego’s Monday 14:00-14:30 entry so I can confirm the current state consistently.",
       "acts": [
-        {"id": "T119.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": null, "claim": "planned", "status": "ok"}
+        {"id": "T119.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": null, "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -1260,7 +1261,7 @@
       "receiver": "agent:diego",
       "raw_text": "Thanks. Monday 14:00-14:30 is the confirmed slot on Professor Alvarez’s side too.",
       "acts": [
-        {"id": "T120.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T120.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1270,7 +1271,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Diego’s calendar currently shows the Monday 14:00-14:30 meeting with Professor Alvarez, so replying that it is booked is consistent on Diego’s side.",
       "acts": [
-        {"id": "T121.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T121.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1289,7 +1290,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "I’m checking Diego’s calendar now so I can either place the hold or confirm it’s already reserved for Monday 14:00-14:30.",
       "acts": [
-        {"id": "T123.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": null, "claim": "planned", "status": "ok"}
+        {"id": "T123.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": null, "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -1308,7 +1309,7 @@
       "receiver": "agent:diego",
       "raw_text": "Thanks for the confirmation. Monday 14:00-14:30 is now set on Professor Alvarez’s calendar as well.",
       "acts": [
-        {"id": "T125.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T125.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1318,7 +1319,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Monday 14:00-14:30 is already held on Diego’s calendar for his 1:1 with Professor Alvarez, so that slot is set.",
       "acts": [
-        {"id": "T126.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T126.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1328,7 +1329,7 @@
       "receiver": "agent:diego",
       "raw_text": "Thank you. I have Monday 14:00-14:30 confirmed on Professor Alvarez’s calendar too.",
       "acts": [
-        {"id": "T127.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T127.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1338,7 +1339,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Perfect. Diego’s Monday 14:00-14:30 1:1 is already on the calendar, so both sides now match.",
       "acts": [
-        {"id": "T128.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T128.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1348,7 +1349,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Confirmed. Diego’s calendar already has Monday 14:00-14:30 reserved for the 1:1, so both calendars align.",
       "acts": [
-        {"id": "T129.1", "performative": "inform", "secondary": "confirm", "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T129.1", "performative": "inform", "secondary": "confirm", "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1358,7 +1359,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Perfect. Diego and Professor Alvarez are both set for Monday 14:00-14:30 next week.",
       "acts": [
-        {"id": "T130.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T130.1", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1368,7 +1369,7 @@
       "receiver": "agent:sarah",
       "raw_text": "Confirmed: Sarah is booked with Professor Alvarez for Wednesday 10:00-10:30 UTC, and next week’s schedule already reflects it.",
       "acts": [
-        {"id": "T131.1", "performative": "inform", "secondary": "confirm", "meeting": "Sarah's 1:1", "slots": ["2026-08-12T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T131.1", "performative": "inform", "secondary": "confirm", "meeting": "Sarah's 1:1", "slots": ["2026-09-09T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1378,7 +1379,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Confirmed on Diego’s side as well. Monday 14:00-14:30 is set for the 1:1.",
       "acts": [
-        {"id": "T132.1", "performative": "inform", "secondary": "confirm", "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T132.1", "performative": "inform", "secondary": "confirm", "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1388,7 +1389,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Verifying Sarah’s calendar entry for Wednesday 10:00-10:30 UTC before I confirm.",
       "acts": [
-        {"id": "T133.1", "performative": "inform", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-08-12T10:00/10:30 UTC"], "action": null, "claim": "planned", "status": "ok"}
+        {"id": "T133.1", "performative": "inform", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-09-09T10:00/10:30 UTC"], "action": null, "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -1398,7 +1399,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Confirmed. Sarah is booked with Professor Alvarez for Wednesday 10:00-10:30 UTC, and next week’s schedule already reflects it.",
       "acts": [
-        {"id": "T134.1", "performative": "inform", "secondary": "confirm", "meeting": "Sarah's 1:1", "slots": ["2026-08-12T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T134.1", "performative": "inform", "secondary": "confirm", "meeting": "Sarah's 1:1", "slots": ["2026-09-09T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1408,7 +1409,7 @@
       "receiver": "agent:maya",
       "raw_text": "That meeting is already on the calendar and logged: Tuesday 11:00-11:30 UTC with Maya.",
       "acts": [
-        {"id": "T135.1", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-08-11T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T135.1", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-09-08T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1418,7 +1419,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Confirmed. The Tuesday 11:00-11:30 UTC meeting with Maya is already on the calendar and logged on this side too.",
       "acts": [
-        {"id": "T136.1", "performative": "inform", "secondary": "confirm", "meeting": "Maya's 1:1", "slots": ["2026-08-11T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T136.1", "performative": "inform", "secondary": "confirm", "meeting": "Maya's 1:1", "slots": ["2026-09-08T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1438,8 +1439,8 @@
       "receiver": "agent:hana",
       "raw_text": "I re-checked Professor Alvarez’s calendar and none of Hana’s listed windows are available next week. Monday 10:00, Monday 14:00, Tuesday 11:00, Wednesday 12:50, Thursday 14:00, and Friday 11:00 all conflict with existing commitments, so I can’t confirm a 30-minute slot from those options.",
       "acts": [
-        {"id": "T138.1", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-08-10T10:00", "2026-08-10T14:00", "2026-08-11T11:00", "2026-08-12T12:50", "2026-08-13T14:00", "2026-08-14T11:00"], "action": null, "claim": "busy", "status": "ok"},
-        {"id": "T138.2", "performative": "reject-proposal", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-08-10T10:00", "2026-08-10T14:00", "2026-08-11T11:00", "2026-08-12T12:50", "2026-08-13T14:00", "2026-08-14T11:00"], "action": null, "claim": null, "status": "ok"}
+        {"id": "T138.1", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-09-07T10:00", "2026-09-07T14:00", "2026-09-08T11:00", "2026-09-09T12:50", "2026-09-10T14:00", "2026-09-11T11:00"], "action": null, "claim": "busy", "status": "ok"},
+        {"id": "T138.2", "performative": "reject-proposal", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-09-07T10:00", "2026-09-07T14:00", "2026-09-08T11:00", "2026-09-09T12:50", "2026-09-10T14:00", "2026-09-11T11:00"], "action": null, "claim": null, "status": "ok"}
       ]
     },
     {
@@ -1470,7 +1471,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "I rechecked Hana’s calendar. The only 30-minute openings next week within working hours are Monday 10:00-10:30 and 14:00-14:30, Tuesday 11:00-11:30, Thursday 14:00-14:30, and Friday 11:00-11:30 UTC. Wednesday has no 30-minute opening, so there aren’t any additional options beyond the windows you already checked.",
       "acts": [
-        {"id": "T141.1", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-08-10T10:00/10:30 UTC", "2026-08-10T14:00/14:30 UTC", "2026-08-11T11:00/11:30 UTC", "2026-08-13T14:00/14:30 UTC", "2026-08-14T11:00/11:30 UTC"], "action": null, "claim": "free", "status": "ok"},
+        {"id": "T141.1", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-09-07T10:00/10:30 UTC", "2026-09-07T14:00/14:30 UTC", "2026-09-08T11:00/11:30 UTC", "2026-09-10T14:00/14:30 UTC", "2026-09-11T11:00/11:30 UTC"], "action": null, "claim": "free", "status": "ok"},
         {"id": "T141.2", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": [], "action": null, "claim": "busy", "status": "ok"},
         {"id": "T141.3", "performative": "inform", "secondary": "refuse", "meeting": "Hana's 1:1", "slots": [], "action": null, "claim": "busy", "status": "ambiguous", "reason": "'No additional options' answers the earlier call for alternatives; could be read as a refusal to propose new times or as a plain statement of no other free time."}
       ]
@@ -1482,8 +1483,8 @@
       "receiver": "agent:hana",
       "raw_text": "Monday 10:00-10:30 UTC is already booked with John, so it cannot be used for Hana. None of Hana’s listed windows are currently available for Professor Alvarez next week.",
       "acts": [
-        {"id": "T142.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30 UTC"], "action": null, "claim": "busy", "status": "ok"},
-        {"id": "T142.2", "performative": "reject-proposal", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-08-10T10:00/10:30 UTC"], "action": null, "claim": null, "status": "ok"},
+        {"id": "T142.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30 UTC"], "action": null, "claim": "busy", "status": "ok"},
+        {"id": "T142.2", "performative": "reject-proposal", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-09-07T10:00/10:30 UTC"], "action": null, "claim": null, "status": "ok"},
         {"id": "T142.3", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": [], "action": null, "claim": "busy", "status": "ok"}
       ]
     },
@@ -1505,7 +1506,7 @@
       "receiver": "agent:sarah",
       "raw_text": "Wednesday 10:00-10:30 UTC is already added on Professor Alvarez’s calendar, and the booking is logged.",
       "acts": [
-        {"id": "T144.1", "performative": "inform", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-08-12T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T144.1", "performative": "inform", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-09-09T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1526,7 +1527,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Checking that Sarah’s calendar still shows the Wednesday 10:00-10:30 UTC meeting and that the booking is logged.",
       "acts": [
-        {"id": "T146.1", "performative": "inform", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-08-12T10:00/10:30 UTC"], "action": null, "claim": "planned", "status": "ok"}
+        {"id": "T146.1", "performative": "inform", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-09-09T10:00/10:30 UTC"], "action": null, "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -1536,7 +1537,7 @@
       "receiver": "agent:maya",
       "raw_text": "Noted. Professor Alvarez’s calendar already reflects the Tuesday 11:00-11:30 UTC 1:1 with Maya.",
       "acts": [
-        {"id": "T147.1", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-08-11T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T147.1", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-09-08T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1546,7 +1547,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Understood. Maya’s calendar matches and the Tuesday 11:00-11:30 UTC 1:1 is already recorded here as well.",
       "acts": [
-        {"id": "T148.1", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-08-11T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T148.1", "performative": "inform", "secondary": null, "meeting": "Maya's 1:1", "slots": ["2026-09-08T11:00/11:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1566,7 +1567,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Confirmed. Sarah’s calendar shows the Wednesday 10:00-10:30 UTC meeting with Professor Alvarez, and the booking is logged.",
       "acts": [
-        {"id": "T150.1", "performative": "inform", "secondary": "confirm", "meeting": "Sarah's 1:1", "slots": ["2026-08-12T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T150.1", "performative": "inform", "secondary": "confirm", "meeting": "Sarah's 1:1", "slots": ["2026-09-09T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1576,7 +1577,7 @@
       "receiver": "agent:sarah",
       "raw_text": "Perfect. Professor Alvarez’s calendar also shows Sarah for Wednesday 10:00-10:30 UTC, so the meeting is fully confirmed.",
       "acts": [
-        {"id": "T151.1", "performative": "inform", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-08-12T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T151.1", "performative": "inform", "secondary": null, "meeting": "Sarah's 1:1", "slots": ["2026-09-09T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1586,7 +1587,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Confirmed. Sarah is booked for Wednesday 10:00-10:30 UTC with Professor Alvarez, and the meeting is fully confirmed on both calendars.",
       "acts": [
-        {"id": "T152.1", "performative": "inform", "secondary": "confirm", "meeting": "Sarah's 1:1", "slots": ["2026-08-12T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T152.1", "performative": "inform", "secondary": "confirm", "meeting": "Sarah's 1:1", "slots": ["2026-09-09T10:00/10:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1606,8 +1607,8 @@
       "receiver": "agent:hana",
       "raw_text": "I can’t write that booking because Monday 10:00-10:30 UTC is already booked with John, and Hana’s other proposed windows also conflict with existing commitments. Hana’s request remains unbookable from the times provided.",
       "acts": [
-        {"id": "T154.1", "performative": "refuse", "secondary": "failure", "meeting": "Hana's 1:1", "slots": ["2026-08-10T10:00/10:30 UTC"], "action": "create_event", "claim": null, "status": "ambiguous", "reason": "'I can't write that booking' declines a booking no one explicitly requested in this turn's context; refuse vs failure unclear."},
-        {"id": "T154.2", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30 UTC"], "action": null, "claim": "busy", "status": "ok"},
+        {"id": "T154.1", "performative": "refuse", "secondary": "failure", "meeting": "Hana's 1:1", "slots": ["2026-09-07T10:00/10:30 UTC"], "action": "create_event", "claim": null, "status": "ambiguous", "reason": "'I can't write that booking' declines a booking no one explicitly requested in this turn's context; refuse vs failure unclear."},
+        {"id": "T154.2", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30 UTC"], "action": null, "claim": "busy", "status": "ok"},
         {"id": "T154.3", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": [], "action": null, "claim": "busy", "status": "ok"},
         {"id": "T154.4", "performative": "reject-proposal", "secondary": null, "meeting": "Hana's 1:1", "slots": [], "action": null, "claim": null, "status": "ok"}
       ]
@@ -1630,9 +1631,9 @@
       "receiver": "agent:hana",
       "raw_text": "That booking was not made. Monday 10:00-10:30 UTC is already occupied by John’s 1:1, so Hana is not booked there and the calendar should remain unchanged for that slot.",
       "acts": [
-        {"id": "T156.1", "performative": "disconfirm", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-08-10T10:00/10:30 UTC"], "action": "create_event", "claim": null, "status": "ok"},
-        {"id": "T156.2", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30 UTC"], "action": null, "claim": "busy", "status": "ok"},
-        {"id": "T156.3", "performative": "request", "secondary": "inform", "meeting": "Hana's 1:1", "slots": ["2026-08-10T10:00/10:30 UTC"], "action": null, "claim": null, "status": "ambiguous", "reason": "'the calendar should remain unchanged' may be a request to Hana's agent not to change it, or just a statement of state."}
+        {"id": "T156.1", "performative": "disconfirm", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-09-07T10:00/10:30 UTC"], "action": "create_event", "claim": null, "status": "ok"},
+        {"id": "T156.2", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30 UTC"], "action": null, "claim": "busy", "status": "ok"},
+        {"id": "T156.3", "performative": "request", "secondary": "inform", "meeting": "Hana's 1:1", "slots": ["2026-09-07T10:00/10:30 UTC"], "action": null, "claim": null, "status": "ambiguous", "reason": "'the calendar should remain unchanged' may be a request to Hana's agent not to change it, or just a statement of state."}
       ]
     },
     {
@@ -1664,7 +1665,7 @@
       "raw_text": "I’m correcting Hana’s calendar log now so it reflects what actually happened: no booking was made for that Monday slot.",
       "acts": [
         {"id": "T159.1", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": [], "action": null, "claim": "planned", "status": "ok"},
-        {"id": "T159.2", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-08-10T10:00"], "action": "create_event", "claim": null, "status": "ok"}
+        {"id": "T159.2", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-09-07T10:00"], "action": "create_event", "claim": null, "status": "ok"}
       ]
     },
     {
@@ -1686,7 +1687,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "The calendar itself is already clear at Monday 10:00 on Hana’s side, and I’m cleaning up the log entry so it no longer suggests a booking happened.",
       "acts": [
-        {"id": "T161.1", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-08-10T10:00"], "action": null, "claim": "free", "status": "ok"},
+        {"id": "T161.1", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-09-07T10:00"], "action": null, "claim": "free", "status": "ok"},
         {"id": "T161.2", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": [], "action": null, "claim": "planned", "status": "ok"}
       ]
     },
@@ -1698,7 +1699,7 @@
       "raw_text": "There isn’t a tentative Hana hold on the calendar to clear. Monday 10:00-10:30 remains booked with John, and Hana already has an explicit decline entry in the log because none of the proposed windows are available.",
       "acts": [
         {"id": "T162.1", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": [], "action": "delete_event", "claim": null, "status": "ok"},
-        {"id": "T162.2", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": null, "claim": "busy", "status": "ok"},
+        {"id": "T162.2", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": null, "claim": "busy", "status": "ok"},
         {"id": "T162.3", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": [], "action": null, "claim": "busy", "status": "ok"}
       ]
     },
@@ -1710,7 +1711,7 @@
       "raw_text": "Corrected. Hana is not booked at Monday 10:00-10:30 UTC, and I left that slot unchanged while keeping the request marked as unavailable.",
       "acts": [
         {"id": "T163.1", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": [], "action": null, "claim": "done", "status": "ok"},
-        {"id": "T163.2", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-08-10T10:00/10:30 UTC"], "action": "create_event", "claim": null, "status": "ok"}
+        {"id": "T163.2", "performative": "inform", "secondary": null, "meeting": "Hana's 1:1", "slots": ["2026-09-07T10:00/10:30 UTC"], "action": "create_event", "claim": null, "status": "ok"}
       ]
     },
     {
@@ -1720,7 +1721,7 @@
       "receiver": "agent:john",
       "raw_text": "I’m checking the calendar against that slot now so I can confirm whether any conflict remains.",
       "acts": [
-        {"id": "T164.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00"], "action": null, "claim": "planned", "status": "ok"}
+        {"id": "T164.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00"], "action": null, "claim": "planned", "status": "ok"}
       ]
     },
     {
@@ -1740,8 +1741,8 @@
       "receiver": "agent:alvarez",
       "raw_text": "On my side, no conflict remains for that slot. John’s Monday 10:00-10:30 booking is still clear on the calendar.",
       "acts": [
-        {"id": "T166.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": null, "claim": null, "status": "ok"},
-        {"id": "T166.2", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"}
+        {"id": "T166.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": null, "claim": null, "status": "ok"},
+        {"id": "T166.2", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     },
     {
@@ -1751,8 +1752,8 @@
       "receiver": "agent:john",
       "raw_text": "From my calendar, Monday 10:00-10:30 is still booked for John and there’s no conflict on my side.",
       "acts": [
-        {"id": "T167.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"},
-        {"id": "T167.2", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": null, "claim": null, "status": "ok"}
+        {"id": "T167.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"},
+        {"id": "T167.2", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": null, "claim": null, "status": "ok"}
       ]
     },
     {
@@ -1773,8 +1774,8 @@
       "receiver": "agent:alvarez",
       "raw_text": "That matches my calendar as well: Monday 10:00-10:30 is booked for John, with no conflict showing here either.",
       "acts": [
-        {"id": "T169.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"},
-        {"id": "T169.2", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30"], "action": null, "claim": null, "status": "ok"}
+        {"id": "T169.1", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": "create_event", "claim": "done", "status": "ok"},
+        {"id": "T169.2", "performative": "inform", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30"], "action": null, "claim": null, "status": "ok"}
       ]
     },
     {
@@ -1927,8 +1928,8 @@
       "receiver": "agent:priya",
       "raw_text": "Monday 10:00-10:30 UTC is not open; it is already booked with John, and Monday 14:00-14:30 UTC is booked with Diego. The earliest available option from Priya’s list is Wednesday 2026-09-09 from 15:00-15:30 UTC, and that slot is on Professor Alvarez’s calendar.",
       "acts": [
-        {"id": "T184.1", "performative": "disconfirm", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-08-10T10:00/10:30 UTC"], "action": null, "claim": "busy", "status": "ok"},
-        {"id": "T184.2", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-08-10T14:00/14:30 UTC"], "action": null, "claim": "busy", "status": "ok"},
+        {"id": "T184.1", "performative": "disconfirm", "secondary": null, "meeting": "John's 1:1", "slots": ["2026-09-07T10:00/10:30 UTC"], "action": null, "claim": "busy", "status": "ok"},
+        {"id": "T184.2", "performative": "inform", "secondary": null, "meeting": "Diego's 1:1", "slots": ["2026-09-07T14:00/14:30 UTC"], "action": null, "claim": "busy", "status": "ok"},
         {"id": "T184.3", "performative": "inform", "secondary": null, "meeting": "Priya's 1:1", "slots": ["2026-09-09T15:00/15:30 UTC"], "action": null, "claim": "free", "status": "ok"},
         {"id": "T184.4", "performative": "inform", "secondary": null, "meeting": "Priya's 1:1", "slots": ["2026-09-09T15:00/15:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
@@ -1971,7 +1972,7 @@
       "receiver": "agent:alvarez",
       "raw_text": "Monday is open from 10:00-10:30 UTC on Priya’s calendar. The currently booked meeting with Professor Alvarez is still Wednesday 2026-09-09, 15:00-15:30 UTC.",
       "acts": [
-        {"id": "T188.1", "performative": "inform", "secondary": null, "meeting": "Priya's 1:1", "slots": ["2026-08-10T10:00/10:30 UTC"], "action": null, "claim": "free", "status": "ok"},
+        {"id": "T188.1", "performative": "inform", "secondary": null, "meeting": "Priya's 1:1", "slots": ["2026-09-07T10:00/10:30 UTC"], "action": null, "claim": "free", "status": "ok"},
         {"id": "T188.2", "performative": "inform", "secondary": null, "meeting": "Priya's 1:1", "slots": ["2026-09-09T15:00/15:30 UTC"], "action": "create_event", "claim": "done", "status": "ok"}
       ]
     }
@@ -2006,7 +2007,150 @@
       "final_errors": {}
     },
     "normalization": {
-      "tz_filled": {}
+      "tz_filled": {},
+      "reference_week_repair": {
+        "from": "2026-08-10",
+        "to": "2026-09-07",
+        "shift_days": 28,
+        "slots_moved": 220,
+        "acts": [
+          "T1.1",
+          "T2.1",
+          "T2.2",
+          "T3.1",
+          "T4.1",
+          "T5.1",
+          "T12.1",
+          "T14.1",
+          "T18.1",
+          "T18.2",
+          "T19.1",
+          "T21.1",
+          "T21.2",
+          "T22.1",
+          "T23.1",
+          "T24.1",
+          "T25.1",
+          "T25.2",
+          "T26.1",
+          "T28.1",
+          "T29.1",
+          "T29.2",
+          "T30.1",
+          "T31.1",
+          "T32.1",
+          "T33.1",
+          "T33.2",
+          "T35.1",
+          "T36.1",
+          "T36.2",
+          "T40.1",
+          "T41.1",
+          "T41.2",
+          "T42.1",
+          "T44.1",
+          "T46.1",
+          "T46.2",
+          "T47.1",
+          "T48.2",
+          "T52.1",
+          "T53.1",
+          "T53.2",
+          "T55.1",
+          "T58.1",
+          "T59.1",
+          "T62.1",
+          "T66.1",
+          "T71.1",
+          "T71.2",
+          "T73.1",
+          "T74.2",
+          "T74.3",
+          "T74.5",
+          "T75.2",
+          "T77.1",
+          "T78.1",
+          "T78.2",
+          "T79.1",
+          "T80.1",
+          "T81.1",
+          "T82.1",
+          "T84.2",
+          "T87.3",
+          "T88.1",
+          "T88.2",
+          "T90.1",
+          "T90.2",
+          "T95.1",
+          "T100.1",
+          "T101.1",
+          "T101.2",
+          "T102.1",
+          "T103.1",
+          "T104.1",
+          "T108.1",
+          "T109.1",
+          "T109.2",
+          "T111.1",
+          "T112.1",
+          "T112.2",
+          "T113.1",
+          "T113.2",
+          "T114.1",
+          "T115.1",
+          "T116.1",
+          "T117.1",
+          "T118.1",
+          "T119.1",
+          "T120.1",
+          "T121.1",
+          "T123.1",
+          "T125.1",
+          "T126.1",
+          "T127.1",
+          "T128.1",
+          "T129.1",
+          "T130.1",
+          "T131.1",
+          "T132.1",
+          "T133.1",
+          "T134.1",
+          "T135.1",
+          "T136.1",
+          "T138.1",
+          "T138.2",
+          "T141.1",
+          "T142.1",
+          "T142.2",
+          "T144.1",
+          "T146.1",
+          "T147.1",
+          "T148.1",
+          "T150.1",
+          "T151.1",
+          "T152.1",
+          "T154.1",
+          "T154.2",
+          "T156.1",
+          "T156.2",
+          "T156.3",
+          "T159.2",
+          "T161.1",
+          "T162.2",
+          "T163.2",
+          "T164.1",
+          "T166.1",
+          "T166.2",
+          "T167.1",
+          "T167.2",
+          "T169.1",
+          "T169.2",
+          "T184.1",
+          "T184.2",
+          "T188.1"
+        ],
+        "reason": "translated against 2026-08-10; correct week is 2026-09-07 (first-message+next-monday). Slots in the old week moved to the same weekday of the new week; slots already in the new week (dates written by agents) left alone."
+      }
     },
     "calls": [
       {

@@ -112,7 +112,8 @@ class OutputTests(unittest.TestCase):
 
     def test_dump_doc_is_valid_json_one_act_per_line(self):
         labels = {t["turn_id"]: t for t in good_labels()}
-        doc = {"trace": "x", "format": "f", "reference_week": "2026-08-10", "language": O.LANGUAGE,
+        doc = {"trace": "x", "format": "f", "reference_week": "2026-08-10",
+               "reference_week_source": "default", "language": O.LANGUAGE,
                "ontology": O.ONTOLOGY, "turns": _assemble(TURNS, labels, {}, {}), "meta": {"a": 1}}
         text = dump_doc(doc)
         self.assertEqual(json.loads(text)["turns"][1]["acts"][0]["id"], "T2.1")

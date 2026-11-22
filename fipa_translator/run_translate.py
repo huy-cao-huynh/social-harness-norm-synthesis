@@ -14,16 +14,64 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from datetime import datetime, timedelta
 from pathlib import Path
+from typing import List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
 
 from fipa_translator.ontology import LANGUAGE, ONTOLOGY  # noqa: E402
-from fipa_translator.parser import detect_format, parse_trace  # noqa: E402
+from fipa_translator.parser import detect_format, parse_trace, society_logs_dir  # noqa: E402
 from fipa_translator.translator import DEFAULT_BATCH, REFERENCE_WEEK, translate  # noqa: E402
 
 OUTPUT_DIR = ROOT / "outputs"
+
+SOURCE_INPUT = "input.json:slotMap.weekStart"
+SOURCE_NEXT_MONDAY = "first-message+next-monday"
+SOURCE_DEFAULT = "default"
+SOURCE_OVERRIDE = "--ref-week"
+
+
+def _arm_dir(path: Path) -> Optional[Path]:
+    """The society-traces arm dir for an arm dir, its logs/ dir, or one agent's log."""
+    logs = society_logs_dir(path)
+    if logs is not None:
+        return logs.parent
+    parts = path.resolve().parts
+    if "arms" in parts:
+        i = parts.index("arms")
+        if i + 1 < len(parts):
+            return Path(*parts[: i + 2])
+    return None
+
+
+def next_monday(timestamp: str) -> str:
+    """The first Monday strictly after the (UTC) date of an ISO timestamp."""
+    d = datetime.fromisoformat(timestamp.replace("Z", "+00:00")).date()
+    return (d + timedelta(days=7 - d.weekday())).isoformat()
+
+
+def infer_reference_week(path: Path, turns: List[dict],
+                         override: Optional[str] = None) -> Tuple[str, str]:
+    """Pick the trace's reference week (Monday, YYYY-MM-DD) and say where it came from.
+
+    society-traces: the task's weekStart in the arm's input.json.
+    social-harness transcripts: personas say "next week", so the Monday after the first message.
+    """
+    if override:
+        return override, SOURCE_OVERRIDE
+    fmt = detect_format(path)
+    if fmt in ("moltzap-society", "moltzap"):
+        arm = _arm_dir(path)
+        if arm is not None and (arm / "input.json").exists():
+            data = json.loads((arm / "input.json").read_text())
+            week = data.get("spec", {}).get("grader", {}).get("inputs", {}).get("slotMap", {}).get("weekStart")
+            if week:
+                return week, SOURCE_INPUT
+    elif fmt == "transcript" and turns:
+        return next_monday(turns[0]["timestamp"]), SOURCE_NEXT_MONDAY
+    return REFERENCE_WEEK, SOURCE_DEFAULT
 
 
 def trace_name(path: Path) -> str:
@@ -54,8 +102,9 @@ def dump_doc(doc: dict) -> str:
     """Pretty JSON, but each act on a single line so a turn reads at a glance."""
     j = lambda v: json.dumps(v, ensure_ascii=False)  # noqa: E731
     out = ["{"]
-    for k in ("trace", "format", "reference_week", "language", "ontology"):
-        out.append(f"  {j(k)}: {j(doc[k])},")
+    for k in ("trace", "format", "reference_week", "reference_week_source", "language", "ontology"):
+        if k in doc:
+            out.append(f"  {j(k)}: {j(doc[k])},")
     out.append('  "turns": [')
     for ti, t in enumerate(doc["turns"]):
         out.append("    {")
@@ -71,9 +120,11 @@ def dump_doc(doc: dict) -> str:
     return "\n".join(out) + "\n"
 
 
-def run(path: Path, model: str | None, ref_week: str, out_dir: Path, batch_size: int, retry: bool) -> Path:
+def run(path: Path, model: str | None, ref_week: str | None, out_dir: Path, batch_size: int, retry: bool) -> Path:
     turns = parse_trace(path)
-    print(f"[{path}] parsed {len(turns)} turns; labeling with claude -p ...", file=sys.stderr)
+    ref_week, ref_source = infer_reference_week(path, turns, override=ref_week)
+    print(f"[{path}] parsed {len(turns)} turns; reference week {ref_week} ({ref_source}); "
+          f"labeling with claude -p ...", file=sys.stderr)
     result = translate(turns, model=model, ref_week=ref_week, batch_size=batch_size, retry=retry)
     stats = result["meta"]["stats"]
     print(f"  acts={stats['acts']} status={stats['status']} no_act_turns={stats['no_act_turns']} "
@@ -82,6 +133,7 @@ def run(path: Path, model: str | None, ref_week: str, out_dir: Path, batch_size:
         "trace": str(path),
         "format": detect_format(path),
         "reference_week": ref_week,
+        "reference_week_source": ref_source,
         "language": LANGUAGE,
         "ontology": ONTOLOGY,
         "turns": result["turns"],
@@ -98,7 +150,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("traces", nargs="+", type=Path)
     ap.add_argument("--model", default=None, help="model passed to `claude --model` (default: CLI default)")
-    ap.add_argument("--ref-week", default=REFERENCE_WEEK, help="Monday of the reference week (YYYY-MM-DD)")
+    ap.add_argument("--ref-week", default=None,
+                    help="Monday of the reference week (YYYY-MM-DD); overrides the per-trace week "
+                         "(society-traces: input.json weekStart; social-harness: Monday after the first message)")
     ap.add_argument("--out-dir", type=Path, default=OUTPUT_DIR)
     ap.add_argument("--batch-size", type=int, default=DEFAULT_BATCH, help="turns labelled per LLM call")
     ap.add_argument("--no-retry", action="store_true", help="skip the validation-driven retry")

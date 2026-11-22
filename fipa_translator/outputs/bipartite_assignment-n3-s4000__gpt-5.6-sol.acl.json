@@ -2,6 +2,7 @@
   "trace": "society-traces/calendar/bipartite_assignment-n3-s4000/arms/gpt-5.6-sol",
   "format": "moltzap-society",
   "reference_week": "2026-08-10",
+  "reference_week_source": "input.json:slotMap.weekStart",
   "language": "calendar-flat-v2",
   "ontology": "calendar-v2",
   "turns": [

@@ -1,11 +1,12 @@
 # fipa_translator
 
 Translates multi-agent conversation traces into **FIPA ACL speech acts** with a small,
-flat calendar ontology. The output is research data for building error checkers.
+flat calendar ontology. The output is research data for checking agent behaviour (planned: a state machine
+over valid and invalid act sequences).
 
 > **Scope.** The translator records *what each message says*. It never judges whether
 > the agents behaved sensibly. Protocol violations, contradictions, and claims that don't
-> match the real calendar are left to a separate evaluator: see [fipa_checker/](fipa_checker/README.md).
+> match the real calendar are left to a separate evaluator.
 
 ## Quick start
 
@@ -17,8 +18,8 @@ python fipa_translator/run_translate.py society-traces/calendar/bipartite_assign
 python -m unittest discover -s fipa_translator/tests -t .
 ```
 
-Options: `--model`, `--ref-week YYYY-MM-DD`, `--out-dir`, `--batch-size N` (default 12),
-`--no-retry`. Output goes to `outputs/<trace_name>.acl.json`. The LLM is called through
+Options: `--model`, `--ref-week YYYY-MM-DD` (overrides the automatic reference week, see
+below), `--out-dir`, `--batch-size N` (default 12), `--no-retry`. Output goes to `outputs/<trace_name>.acl.json`. The LLM is called through
 the `claude -p` CLI with a JSON-schema constraint and no tools.
 
 ## Pipeline
@@ -65,9 +66,9 @@ trace files ──► parser.py ──► turns ──► translator.py ──�
 | `translator.py` | Prompt, batching, `claude -p` call, retry, normalization, output assembly, stats |
 | `validator.py` | Form-only checks; `format_slot` |
 | `parser.py` | Deterministic parsing of trace logs |
-| `run_translate.py` | CLI; writes each act as one line of JSON |
+| `run_translate.py` | CLI; picks the reference week per trace; writes each act as one line of JSON |
 | `CONTENT_LANGUAGE.md` | Output format spec |
-| `tests/test_validator.py` | 18 offline tests (no LLM calls) |
+| `tests/` | Offline tests (no LLM calls): validator, output, prompt, reference week |
 | `outputs/*.acl.json` | Current outputs (old v1 `*.fipa.json` outputs were removed; they remain in git history) |
 
 ## Output, per act
@@ -101,41 +102,24 @@ validation errors, normalization fills, and per-call cost.
 | A non-`ok` status has a reason | Whether a claim is true |
 | `secondary` differs from the primary | Vague or missing details in what agents said |
 
-Behaviour checks live in [fipa_checker/](fipa_checker/README.md).
+## Reference week
 
-## Known issues
+Bare weekdays and "next week" are dated against a reference week, chosen per trace by
+`run_translate.infer_reference_week` and recorded as `reference_week` and
+`reference_week_source`:
 
-### One reference week for every trace
+| Trace | Week | `reference_week_source` |
+|---|---|---|
+| society-traces | `weekStart` from the arm's `input.json` (`spec.grader.inputs.slotMap`) | `input.json:slotMap.weekStart` |
+| social-harness | The first Monday after the first message (personas say "next week") | `first-message+next-monday` |
+| Either, with `--ref-week` | The given Monday | `--ref-week` |
+| Neither found | `REFERENCE_WEEK` (2026-08-10) | `default` |
 
-`REFERENCE_WEEK` (`2026-08-10`, in `translator.py`) is used for every trace unless
-`--ref-week` is passed.
-
-- **society-traces:** this week is correct, because the task input sets
-  `weekStart: 2026-08-10`.
-- **social-harness:** this week is wrong. Personas only say "next week", and the runs took
-  place on 2026-09-03/04, so the intended week is **2026-09-07 to 2026-09-11**.
-
-**Effect on existing social-harness outputs:**
-- Bare weekdays ("Monday") were dated Aug 10–14: four weeks early, but with the right
-  weekday and time.
-- Explicit dates written by agents ("Sep 7", "2026-09-07") were kept as written. In
-  traces where agents wrote explicit dates, the same slot can appear under two
-  different dates. Of the current outputs, `E1-S1-N5-gpt-5-4__run-04` and
-  `E1-S1-N7-gpt-5-4__run-02` mix two weeks.
-- Only the date part of `slots` is affected. Performatives, actions, claims and meetings
-  are not.
-
-**Fix (not yet applied):**
-1. Set the reference week per trace, automatically. For society-traces, read `weekStart`
-   from the arm's `input.json`. For social-harness, use the Monday after the first
-   message's timestamp. `--ref-week` keeps overriding. Record where the week came from
-   in the output (`reference_week_source`).
-2. Repair existing social-harness outputs without calling the LLM. A one-off script
-   moves slots dated 2026-08-10 to 2026-08-14 forward 28 days, leaves slots already in
-   2026-09-07 to 2026-09-11 alone, and updates `reference_week`. It logs every change in
-   `meta.normalization`, after first confirming that no message in those traces names an
-   August date.
-3. Add tests for the automatic week and for the repair script.
-
-The checkers work around this issue for now. [fipa_checker/README.md](fipa_checker/README.md)
-lists what to change in them once it is fixed.
+**Earlier outputs.** Before this rule, every trace used 2026-08-10. Social-harness runs
+(2026-09-03/04) mean 2026-09-07, so their bare weekdays had been dated four weeks early
+while dates written by agents were kept, and some traces mixed two weeks.
+The existing outputs were repaired once without calling the LLM. Slots dated Aug 10–14
+moved to the same weekday of Sep 7–11, after confirming that no message
+names an August date and that no slot lies outside those two weeks. Each repaired output
+logs what moved in `meta.normalization.reference_week_repair`. Only slot dates changed;
+performatives, actions, claims and meetings are untouched.
