@@ -23,7 +23,8 @@ sys.path.insert(0, str(ROOT.parent))
 
 from fipa_translator.ontology import LANGUAGE, ONTOLOGY  # noqa: E402
 from fipa_translator.parser import detect_format, parse_trace, society_logs_dir  # noqa: E402
-from fipa_translator.translator import DEFAULT_BATCH, REFERENCE_WEEK, translate  # noqa: E402
+from fipa_translator.translator import (DEFAULT_BATCH, DEFAULT_EFFORT, DEFAULT_MODEL,  # noqa: E402
+                                       REFERENCE_WEEK, translate)  # noqa: E402
 
 OUTPUT_DIR = ROOT / "outputs"
 
@@ -120,15 +121,18 @@ def dump_doc(doc: dict) -> str:
     return "\n".join(out) + "\n"
 
 
-def run(path: Path, model: str | None, ref_week: str | None, out_dir: Path, batch_size: int, retry: bool) -> Path:
+def run(path: Path, model: str | None, ref_week: str | None, out_dir: Path, batch_size: int, retry: bool,
+        effort: str | None = None) -> Path:
     turns = parse_trace(path)
     ref_week, ref_source = infer_reference_week(path, turns, override=ref_week)
     print(f"[{path}] parsed {len(turns)} turns; reference week {ref_week} ({ref_source}); "
           f"labeling with claude -p ...", file=sys.stderr)
-    result = translate(turns, model=model, ref_week=ref_week, batch_size=batch_size, retry=retry)
+    result = translate(turns, model=model, ref_week=ref_week, batch_size=batch_size, retry=retry,
+                       effort=effort)
     stats = result["meta"]["stats"]
     print(f"  acts={stats['acts']} status={stats['status']} no_act_turns={stats['no_act_turns']} "
           f"turns_with_errors={stats['turns_with_errors']}", file=sys.stderr)
+    print(f"  cost=${result['meta']['total_cost_usd']} usage={result['meta']['total_usage']}", file=sys.stderr)
     doc = {
         "trace": str(path),
         "format": detect_format(path),
@@ -149,19 +153,21 @@ def run(path: Path, model: str | None, ref_week: str | None, out_dir: Path, batc
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("traces", nargs="+", type=Path)
-    ap.add_argument("--model", default=None, help="model passed to `claude --model` (default: CLI default)")
+    ap.add_argument("--model", default=DEFAULT_MODEL, help=f"model passed to `claude --model` (default: {DEFAULT_MODEL})")
     ap.add_argument("--ref-week", default=None,
                     help="Monday of the reference week (YYYY-MM-DD); overrides the per-trace week "
                          "(society-traces: input.json weekStart; social-harness: Monday after the first message)")
     ap.add_argument("--out-dir", type=Path, default=OUTPUT_DIR)
     ap.add_argument("--batch-size", type=int, default=DEFAULT_BATCH, help="turns labelled per LLM call")
+    ap.add_argument("--effort", default=DEFAULT_EFFORT,
+                    help=f"passed to `claude --effort`: low, medium, high (default: {DEFAULT_EFFORT})")
     ap.add_argument("--no-retry", action="store_true", help="skip the validation-driven retry")
     args = ap.parse_args()
 
     failed = 0
     for path in args.traces:
         try:
-            run(path, args.model, args.ref_week, args.out_dir, args.batch_size, not args.no_retry)
+            run(path, args.model, args.ref_week, args.out_dir, args.batch_size, not args.no_retry, args.effort)
         except Exception as e:  # keep going on batch runs
             failed += 1
             print(f"[{path}] FAILED: {e}", file=sys.stderr)

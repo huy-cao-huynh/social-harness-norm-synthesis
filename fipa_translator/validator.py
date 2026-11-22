@@ -11,6 +11,7 @@ whether slots are sensible (e.g. end before start), whether a claim is true, etc
 """
 from __future__ import annotations
 
+import re
 from datetime import datetime
 from typing import Dict, List, Optional
 
@@ -70,6 +71,24 @@ def validate(llm_turns: List[dict], input_turns: List[dict]):
             if errs:
                 act_errors[act_id(tid, i)] = errs
     return act_errors, turn_errors
+
+
+_SLOT_RE = re.compile(r"^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})(?:/((?:\d{4}-\d{2}-\d{2}T)?\d{2}:\d{2}))?(?: (\S.*))?$")
+
+
+def parse_slot(text: str) -> dict:
+    """Inverse of format_slot: '2026-08-10T14:00/15:00 PT' -> {'start', 'end', 'tz'}.
+
+    A string that does not match is kept whole as `start`, so check_act reports it as an
+    invalid date/time (and the turn is retried) instead of the parser guessing.
+    """
+    m = _SLOT_RE.match(text.strip())
+    if not m:
+        return {"start": text, "end": None, "tz": None}
+    start, end, tz = m.groups()
+    if end and len(end) == 5:  # bare HH:MM = same day as start
+        end = start[:11] + end
+    return {"start": start, "end": end, "tz": tz}
 
 
 def format_slot(slot: dict) -> str:

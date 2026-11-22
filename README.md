@@ -18,9 +18,12 @@ python fipa_translator/run_translate.py society-traces/calendar/bipartite_assign
 python -m unittest discover -s fipa_translator/tests -t .
 ```
 
-Options: `--model`, `--ref-week YYYY-MM-DD` (overrides the automatic reference week, see
-below), `--out-dir`, `--batch-size N` (default 12), `--no-retry`. Output goes to `outputs/<trace_name>.acl.json`. The LLM is called through
-the `claude -p` CLI with a JSON-schema constraint and no tools.
+Options: `--model` (default `claude-sonnet-5-5`), `--effort` (default `medium`), `--ref-week YYYY-MM-DD`
+(overrides the automatic reference week, see below), `--out-dir`, `--batch-size N` (default 12), `--no-retry`.
+Output goes to `outputs/<trace_name>.acl.json`. The LLM is called through the `claude -p` CLI with a
+JSON-schema constraint, no tools, no MCP servers, a short custom system prompt, and an empty working
+directory (so no CLAUDE.md or memory is loaded). Each call sees the conversation only up to the end of its
+batch, rendered compactly as `[id] sender -> receiver: text`; token usage per call is logged in `meta.calls`.
 
 ## Pipeline
 

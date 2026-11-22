@@ -9,8 +9,12 @@ import unittest
 from fipa_translator import ontology as O
 from fipa_translator.run_translate import dump_doc
 from fipa_translator.schema import SCHEMA
-from fipa_translator.translator import _assemble, build_prompt, normalize_tz
-from fipa_translator.validator import format_slot, validate
+import re
+
+from fipa_translator.schema import SLOT_PATTERN
+from fipa_translator.translator import (SYSTEM_PROMPT, _assemble, build_prompt, expand_turn,
+                                        normalize_tz, slim_turn)
+from fipa_translator.validator import format_slot, parse_slot, validate
 
 TURNS = [
     {"turn_id": 1, "timestamp": "t1", "sender": "agent:ben", "receiver": "agent:ada",
@@ -161,9 +165,55 @@ class PromptAndSchemaTests(unittest.TestCase):
         prompt = build_prompt(TURNS, [2, 3], {1: good_labels()[0]})
         self.assertIn("T1.1 propose meeting=M0", prompt)
         self.assertNotIn("# RETRY", prompt)
+        self.assertIn("[2] ada -> ben: Tue 8/11 14:00-15:00 works. Please send the invite.", prompt)
+        self.assertNotIn("t1", prompt)  # timestamps are not rendered
+        self.assertIn("[3] ben -> ada: Thanks!", prompt)
+        early = build_prompt(TURNS, [1], {})
+        self.assertNotIn("[2] ada", early)  # later turns are never shown
         retry = build_prompt(TURNS, [2], {1: good_labels()[0]},
                              retry={"previous": [good_labels()[1]], "errors": ["T2.1: x"]})
         self.assertIn("Do not change the translation", retry)
+
+
+class SlimOutputTests(unittest.TestCase):
+    SLOTS = [{"start": "2026-08-10T14:00", "end": "2026-08-10T15:00", "tz": "PT"},
+             {"start": "2026-08-10T14:00", "end": None, "tz": None},
+             {"start": "2026-08-10T23:00", "end": "2026-08-11T01:00", "tz": "UTC"},
+             {"start": "2026-08-10T09:00", "end": None, "tz": "Pacific Time"}]
+
+    def test_slot_string_round_trip_and_schema_pattern(self):
+        for slot in self.SLOTS:
+            text = format_slot(slot)
+            self.assertRegex(text, SLOT_PATTERN)
+            self.assertEqual(parse_slot(text), slot)
+
+    def test_unparseable_slot_is_flagged_not_guessed(self):
+        self.assertIsNone(re.match(SLOT_PATTERN, "Monday 14:00"))
+        labels = good_labels()
+        labels[0]["acts"][0]["slots"] = [parse_slot("Monday 14:00")]
+        self.assertIn("T1.1", validate(labels, TURNS)[0])
+
+    def test_expand_fills_omitted_fields(self):
+        lt = expand_turn({"turn_id": 2, "acts": [
+            {"performative": "accept-proposal", "slots": ["2026-08-11T14:00/15:00"], "meeting": "M0", "status": "ok"},
+            {"performative": "request", "action": "create_event", "status": "ok"}]})
+        self.assertIsNone(lt["no_act_reason"])
+        self.assertEqual(lt["acts"][0]["slots"], [TUE])
+        self.assertEqual(lt["acts"][1]["slots"], [])
+        self.assertIsNone(lt["acts"][1]["claim"])
+        self.assertEqual(validate([good_labels()[0], lt, good_labels()[2]], TURNS), ({}, {}))
+
+    def test_slim_expand_round_trip(self):
+        for lt in good_labels():
+            self.assertEqual(expand_turn(slim_turn(lt)), lt)
+
+    def test_system_prompt_is_trace_independent(self):
+        user = build_prompt(TURNS, [1], {}, ref_week="2026-09-07")
+        self.assertIn("Mon=2026-09-07", user)
+        self.assertNotIn("2026-09-07", SYSTEM_PROMPT)
+        self.assertNotIn("Already-labelled", SYSTEM_PROMPT)
+        self.assertIn("FIPA ACL performatives", SYSTEM_PROMPT)
+        self.assertNotIn("FIPA ACL performatives", user)
 
 
 if __name__ == "__main__":
