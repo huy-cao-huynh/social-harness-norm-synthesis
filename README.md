@@ -1,128 +1,54 @@
-# fipa_translator
+# social-harness-norm-synthesis
 
-Translates multi-agent conversation traces into **FIPA ACL speech acts** with a small,
-flat calendar ontology. The output is research data for checking agent behaviour (planned: a state machine
-over valid and invalid act sequences).
-
-> **Scope.** The translator records *what each message says*. It never judges whether
-> the agents behaved sensibly. Protocol violations, contradictions, and claims that don't
-> match the real calendar are left to a separate evaluator.
-
-## Quick start
-
-```bash
-python fipa_translator/run_translate.py society-traces/calendar/bipartite_assignment-n3-s4000/arms/claude-opus-5-5
-```
-
-```bash
-python -m unittest discover -s fipa_translator/tests -t .
-```
-
-Options: `--model` (default `claude-sonnet-5-5`), `--effort` (default `medium`), `--ref-week YYYY-MM-DD`
-(overrides the automatic reference week, see below), `--out-dir`, `--batch-size N` (default 12), `--no-retry`.
-Output goes to `outputs/<trace_name>.acl.json`. The LLM is called through the `claude -p` CLI with a
-JSON-schema constraint, no tools, no MCP servers, a short custom system prompt, and an empty working
-directory (so no CLAUDE.md or memory is loaded). Each call sees the conversation only up to the end of its
-batch, rendered compactly as `[id] sender -> receiver: text`; token usage per call is logged in `meta.calls`.
+This pipeline generates agent norms and protocols for any task type given behavioral traces. It instructs an agent to analyze traces, produce 3 candidate norm documents in the Social Harness norm language, and refines them
+them through live re-runs and repair.
 
 ## Pipeline
 
+1. **Analyze traces.** 
+  A Claude agent analyzes a set of traces by measuring task efficiency and effectiveness. While task outcome and efficiency may be related, the agent judges them separately. Positive outcomes may have poor task efficiency and negative outcomes may have excellent task efficiency.
+2. **Generate norms.** 
+  The agent writes 3 candidate norm documents (during training, it also logs every constraint the language can't express yet) focused on maximizing task efficiency and the limitations found in part 1.
+3. **Run live tasks.** 
+  Re-run a subset of tasks with each norm loaded in the daemon and enforced by its firewall. The subset covers pass/fail crossed with good/bad flow.
+4. **Find gaps and iterate.** Find what each norm fixed or missed in the re-runs, edit it, and return to step 3.
+   After round one, gap analysis uses re-run traces, not the originals.
+
+## Outputs
+
+Each pipeline run writes its candidates as `.lisp` files (one `norm` declaration, then one `act` per performative).
+
+**Example**:
+```lisp
+(norm alternating-offers
+  :description "The client opens with a topic and candidate meeting slots for the server. The recipient of an offer accepts one offered slot, or rejects the offer and proposes alternatives in one counter-propose message. Counteroffers alternate between the two. Only the recipient of the current offer may counteroffer or accept it. Acceptance by either completes the agreement; no further confirmation or acknowledgement is needed. Either may cancel a pending negotiation or the agreed meeting without giving a reason. After cancellation, the client may open a new request-propose.")
+
+(act request-propose :by client :starts true :sets offered
+  (field topic :type string :min-length 1
+    :description "The meeting subject. Its duration and a broad timeframe such as next week are allowed; candidate times belong in options.")
+  (field options :type list :min-items 1 :max-items 3 :format date-time)
+  (field length :type string :format duration))
+
+(act counter-propose :by (recipient (fact offered))
+  :when offered :sets offered
+  (field options :type list :min-items 1 :max-items 3 :format date-time)
+  (field length :type string :format duration))
+
+(act accept-proposal :by (recipient (fact offered))
+  :when offered :clears offered :sets agreed
+  (field slot :type string :format date-time)
+  (relation member slot (previous (fact offered) options)))
+
+(act cancel :by (client server) :ends true)
 ```
-trace files ──► parser.py ──► turns ──► translator.py ─────────────────────► .acl.json
-(moltzap logs,  deterministic  {turn_id, │  1. label batches via claude -p   (turns + acts
- transcript)    merge/dedupe   sender,   │  2. validate FORM (validator.py)   + meta log)
-                               receiver, │  3. retry failing turns once
-                               raw_text} │  4. still failing → untranslatable
-                                         │  5. deterministic tz fill (logged)
-                                         └─ vocabulary from ontology.py, schema from schema.py
-```
 
-1. **Parse (deterministic).** `parser.py` turns raw logs into a flat, time-ordered list
-   of turns. It supports:
-   - society-traces arm directories: every agent's `moltzap-history.ndjson` merged and
-     deduped by `postId`
-   - a single agent's moltzap log
-   - social-harness `transcript.json`
-   - both the current and the legacy (moltzap-bench) log formats
+It also writes a `language-log.jsonl`, one JSON object per constraint the agent wanted but couldn't write.
 
-   Sender and receiver come from here, never from the LLM.
-2. **Label (LLM).** `translator.py` sends turns in batches of 12. Every call sees the
-   **whole trace** as context, so references like "that slot" or "the invite" can be
-   resolved. It labels only its own batch, and the acts already labelled are listed for
-   consistency. The output must match `schema.SCHEMA`.
-3. **Validate form (deterministic).** `validator.py` checks only that the translation is
-   well-formed (see below).
-4. **Retry once.** Turns with form errors are relabelled once, with the exact errors
-   included and the instruction *"do not change the translation to make the agents look
-   consistent."* Acts that still fail keep their raw labels and are marked
-   `untranslatable`.
-5. **Normalize (deterministic, logged).** One documented format rule: if a turn's slots
-   carry exactly one distinct timezone, slots with no zone get it. Every fill is logged in
-   `meta.normalization`.
-
-## Files
-
-| File | Role |
-|---|---|
-| `ontology.py` | The vocabulary, defined in one place: 22 performatives with definitions, 5 actions, 4 claims, 3 statuses. The prompt and schema are built from it. |
-| `schema.py` | JSON schema that constrains the LLM's output |
-| `translator.py` | Prompt, batching, `claude -p` call, retry, normalization, output assembly, stats |
-| `validator.py` | Form-only checks; `format_slot` |
-| `parser.py` | Deterministic parsing of trace logs |
-| `run_translate.py` | CLI; picks the reference week per trace; writes each act as one line of JSON |
-| `CONTENT_LANGUAGE.md` | Output format spec |
-| `tests/` | Offline tests (no LLM calls): validator, output, prompt, reference week |
-| `outputs/*.acl.json` | Current outputs (old v1 `*.fipa.json` outputs were removed; they remain in git history) |
-
-## Output, per act
-
+**Example:**
 ```json
-{"id": "T6.2", "performative": "inform", "secondary": null, "meeting": "M1",
- "slots": ["2026-08-10T14:00/15:00 PT"], "action": null, "claim": "free", "status": "ok"}
+{"id": "LL-001", "language_commit": "d4c9141", "norm": "office-hours-booking", "run": "<E1-S1 run id>",
+ "messages": [4, 9], "wanted": "The server must answer a proposal within 60 seconds.", "construct": "turn",
+ "why_not": "Norms add no timers; :after only refuses an act sent too early.", "workaround": null,
+ "proposal": "(act offer ... :within (requested 60))",
+ "effect": "Conversations that stall after a proposal gets no reply.", "status": "open"}
 ```
-
-| Field | Meaning |
-|---|---|
-| `performative` | Primary FIPA performative (one of 22): what the speaker wants the receiver to do or respond to |
-| `secondary` | Optional second performative for the same content: the literal form of an indirect speech act ("Would Mon work?" = propose / query-if), or the competing reading when `ambiguous` |
-| `meeting` | The meeting code as used ("M1"); otherwise the title as stated; otherwise null |
-| `slots` | Ordered (preferred first). Dates resolved against the reference week; timezone as written |
-| `action` | `create_event`, `update_event`, `delete_event`, `accept_invite`, `decline_invite`, or null |
-| `claim` | For inform-type acts: `done`, `planned`, `free`, `busy`, or null |
-| `status` | `ok`, `ambiguous` or `untranslatable`; `reason` is present when not `ok` |
-
-Turns with no communicative content get `acts: []` and a `no_act_reason`. The turn's
-`raw_text` is the evidence for its acts. `meta` holds stats, first-pass and final
-validation errors, normalization fills, and per-call cost.
-
-## What the validator checks, and what it deliberately doesn't
-
-| Checked (translation form) | Not checked (agent behaviour, left to the evaluator) |
-|---|---|
-| Every input turn labelled exactly once | Reply order and FIPA protocol conformance |
-| A turn has either acts or a `no_act_reason`, never both | Accepting a proposal nobody made |
-| Slot timestamps are real dates and times | Backwards or implausible slots |
-| A non-`ok` status has a reason | Whether a claim is true |
-| `secondary` differs from the primary | Vague or missing details in what agents said |
-
-## Reference week
-
-Bare weekdays and "next week" are dated against a reference week, chosen per trace by
-`run_translate.infer_reference_week` and recorded as `reference_week` and
-`reference_week_source`:
-
-| Trace | Week | `reference_week_source` |
-|---|---|---|
-| society-traces | `weekStart` from the arm's `input.json` (`spec.grader.inputs.slotMap`) | `input.json:slotMap.weekStart` |
-| social-harness | The first Monday after the first message (personas say "next week") | `first-message+next-monday` |
-| Either, with `--ref-week` | The given Monday | `--ref-week` |
-| Neither found | `REFERENCE_WEEK` (2026-08-10) | `default` |
-
-**Earlier outputs.** Before this rule, every trace used 2026-08-10. Social-harness runs
-(2026-09-03/04) mean 2026-09-07, so their bare weekdays had been dated four weeks early
-while dates written by agents were kept, and some traces mixed two weeks.
-The existing outputs were repaired once without calling the LLM. Slots dated Aug 10–14
-moved to the same weekday of Sep 7–11, after confirming that no message
-names an August date and that no slot lies outside those two weeks. Each repaired output
-logs what moved in `meta.normalization.reference_week_repair`. Only slot dates changed;
-performatives, actions, claims and meetings are untouched.

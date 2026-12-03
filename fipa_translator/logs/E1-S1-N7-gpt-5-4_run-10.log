@@ -1,3 +1,0 @@
-[social-harness-paper\runs\E1-S1-N7-gpt-5-4\run-10\result\transcript.json] parsed 168 turns; labeling with claude -p ...
-  acts=280 status={'ok': 270, 'ambiguous': 10, 'untranslatable': 0} no_act_turns=0 turns_with_errors=[]
-  wrote C:\Users\huyca\Documents\GitHub\agent-society-trace-translation\fipa_translator\outputs\E1-S1-N7-gpt-5-4__run-10.acl.json
