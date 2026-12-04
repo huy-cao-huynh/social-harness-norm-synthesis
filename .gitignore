@@ -1,5 +1,8 @@
 # trace repos
 social-harness-paper/
 
+# outputs
+outputs/
+
 # agent context
 CLAUDE.md
