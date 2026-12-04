@@ -1,18 +1,46 @@
 # social-harness-norm-synthesis
 
-This pipeline generates agent norms and protocols for any task type given behavioral traces. It instructs an agent to analyze traces, produce 3 candidate norm documents in the Social Harness norm language, and refines them
-them through live re-runs and repair.
+This pipeline generates agent norms and protocols for any client-server task type from behavioral traces. An agent analyzes the traces, writes up to 3 candidate norm documents in the Social Harness norm language, and refines them through live re-runs and repair.
 
 ## Pipeline
 
-1. **Analyze traces.** 
-  A Claude agent analyzes a set of traces by measuring task efficiency and effectiveness. While task outcome and efficiency may be related, the agent judges them separately. Positive outcomes may have poor task efficiency and negative outcomes may have excellent task efficiency.
-2. **Generate norms.** 
-  The agent writes 3 candidate norm documents (during training, it also logs every constraint the language can't express yet) focused on maximizing task efficiency and the limitations found in part 1.
-3. **Run live tasks.** 
+1. **Analyze traces.**
+  A Claude agent analyzes the conversations in a trace set for task efficiency, communication effectiveness and task effectiveness. It judges how the agents communicated, not how the task turned out: a conversation with a good outcome can still communicate poorly, and one with a bad outcome can communicate well. It reads conversations and any role context, and leaves grades and other outcome records unread, so the same analysis works on ungraded traces.
+2. **Generate norms.**
+  The agent writes 1 to 3 candidate norm documents that target the communication problems found in step 1. During training, it also logs every constraint the language can't express yet.
+3. **Run live tasks.**
   Re-run a subset of tasks with each norm loaded in the daemon and enforced by its firewall. The subset covers pass/fail crossed with good/bad flow.
 4. **Find gaps and iterate.** Find what each norm fixed or missed in the re-runs, edit it, and return to step 3.
    After round one, gap analysis uses re-run traces, not the originals.
+
+Steps 1 and 2 are the `norm-synthesis` skill in `.claude/skills/norm-synthesis/`.
+
+## Running steps 1 and 2
+
+1. Make sure the skill is at `.claude/skills/norm-synthesis/SKILL.md`; Claude Code only finds a skill whose `SKILL.md` sits directly in its folder.
+2. Start Claude Code in this folder (`social-harness-norm-synthesis/`) so it loads the project skill.
+3. Fill in the prompt below and paste it.
+
+| Placeholder | What to put |
+|---|---|
+| `<trace-folder>` | The folder that holds the conversations, relative to this folder. It can also hold role context and outcome records; the skill sorts them and leaves outcome records unread. |
+| `<run-id>` | A name for this pipeline run. Outputs go to `outputs/<run-id>/`. |
+| `<scope>` | Which part of the trace folder to analyze: everything, or a subfolder for a pilot. |
+| `<exclusions>` | Folders or files the skill must leave unread, such as held-out traces or post-run summaries. Write `none` if there are none. |
+
+For a new trace set, run a pilot on a small scope first and review `task-card.md` (especially "Inputs used") and a few `analysis.jsonl` lines before running the full set.
+
+### Prompt
+
+```text
+Use the norm-synthesis skill. Trace folder: <trace-folder>. Run id: <run-id>.
+Scope: <scope>. Also leave unread: <exclusions>.
+
+When you finish, report: the number of conversations analyzed, the step 1c metrics,
+each norm and what it targets, and the number of language-log entries.
+```
+
+**Example (E1-S1 training set):** trace folder `social-harness-paper/runs/`, run id `e1s1-r01`, scope `social-harness-paper/runs/E1-S1-N3-gpt-5-4/` for the pilot, then everything; exclusions `social-harness-paper/trace-review/` (LLM summaries written after each run).
 
 ## Outputs
 
@@ -47,8 +75,9 @@ It also writes a `language-log.jsonl`, one JSON object per constraint the agent 
 **Example:**
 ```json
 {"id": "LL-001", "language_commit": "d4c9141", "norm": "office-hours-booking", "run": "<E1-S1 run id>",
- "messages": [4, 9], "wanted": "The server must answer a proposal within 60 seconds.", "construct": "turn",
- "why_not": "Norms add no timers; :after only refuses an act sent too early.", "workaround": null,
+ "conversation": "<conversation id>", "messages": [4, 9],
+ "wanted": "The server must answer a proposal within 60 seconds.", "construct": "turn",
+ "why_not": "Norms add no timers; :after only refuses an act sent too early.",
  "proposal": "(act offer ... :within (requested 60))",
  "effect": "Conversations that stall after a proposal gets no reply.", "status": "open"}
 ```
