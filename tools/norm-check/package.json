@@ -1,0 +1,14 @@
+{
+  "name": "norm-check",
+  "private": true,
+  "description": "Compiles candidate norm documents with a pinned copy of the Social Harness norm compiler.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "check": "tsx check-norms.ts"
+  },
+  "dependencies": {
+    "effect": "3.22.1",
+    "tsx": "4.23.15"
+  }
+}

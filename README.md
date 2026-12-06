@@ -1,25 +1,41 @@
 # social-harness-norm-synthesis
 
-This pipeline generates agent norms and protocols for any client-server task type from behavioral traces. An agent analyzes the traces, writes up to 3 candidate norm documents in the Social Harness norm language, and refines them through live re-runs and repair.
+This pipeline generates agent norms and protocols for any client-server task type from behavioral traces. An agent analyzes the traces, writes candidate norm sets in the Social Harness norm language, compiles them with the harness compiler, and refines them through live re-runs and repair.
 
 ## Pipeline
 
 1. **Analyze traces.**
   A Claude agent analyzes the conversations in a trace set for task efficiency, communication effectiveness and task effectiveness. It judges how the agents communicated, not how the task turned out: a conversation with a good outcome can still communicate poorly, and one with a bad outcome can communicate well. It reads conversations and any role context, and leaves grades and other outcome records unread, so the same analysis works on ungraded traces.
 2. **Generate norms.**
-  The agent writes 1 to 3 candidate norm documents that target the communication problems found in step 1. During training, it also logs every constraint the language can't express yet.
+  The agent writes candidate norm sets that target the communication problems found in step 1, as many as the analysis supports. A candidate is a folder of one or more norm documents that a server loads together; agents can start any norm in it, and each conversation runs one norm at a time. Every candidate is compiled with `tools/norm-check`, a pinned copy of the harness compiler. During training, the agent also logs every constraint the language can't express yet.
 3. **Run live tasks.**
-  Re-run a subset of tasks with each norm loaded in the daemon and enforced by its firewall. The subset covers pass/fail crossed with good/bad flow.
-4. **Find gaps and iterate.** Find what each norm fixed or missed in the re-runs, edit it, and return to step 3.
+  Re-run a subset of tasks with each candidate loaded as the daemon's norms directory and enforced by its firewall. The subset covers pass/fail crossed with good/bad flow.
+4. **Find gaps and iterate.** Find what each candidate fixed or missed in the re-runs, edit it, and return to step 3.
    After round one, gap analysis uses re-run traces, not the originals.
 
 Steps 1 and 2 are the `norm-synthesis` skill in `.claude/skills/norm-synthesis/`.
 
 ## Running steps 1 and 2
 
-1. Make sure the skill is at `.claude/skills/norm-synthesis/SKILL.md`; Claude Code only finds a skill whose `SKILL.md` sits directly in its folder.
-2. Start Claude Code in this folder (`social-harness-norm-synthesis/`) so it loads the project skill.
-3. Fill in the prompt below and paste it.
+### Setup (once per machine)
+
+1. Install Node.js 18 or later.
+2. Install the norm compiler's dependencies:
+   ```sh
+   npm --prefix tools/norm-check ci
+   ```
+3. Check the compiler on the harness's example norms. Every line should read `ok`:
+   ```sh
+   npm --prefix tools/norm-check run check -- .claude/skills/norm-synthesis/references/examples
+   ```
+4. Make sure the skill is at `.claude/skills/norm-synthesis/SKILL.md`; Claude Code only finds a skill whose `SKILL.md` sits directly in its folder.
+
+The skill stops and asks you to finish setup if `tools/norm-check/node_modules/` is missing.
+
+### Each run
+
+1. Start Claude Code in this folder (`social-harness-norm-synthesis/`) so it loads the project skill.
+2. Fill in the prompt below and paste it.
 
 | Placeholder | What to put |
 |---|---|
@@ -37,14 +53,27 @@ Use the norm-synthesis skill. Trace folder: <trace-folder>. Run id: <run-id>.
 Scope: <scope>. Also leave unread: <exclusions>.
 
 When you finish, report: the number of conversations analyzed, the step 1c metrics,
-each norm and what it targets, and the number of language-log entries.
+each candidate and its norms with what they target, and the number of language-log entries.
 ```
 
 **Example (E1-S1 training set):** trace folder `social-harness-paper/runs/`, run id `e1s1-r01`, scope `social-harness-paper/runs/E1-S1-N3-gpt-5-4/` for the pilot, then everything; exclusions `social-harness-paper/trace-review/` (LLM summaries written after each run).
 
 ## Outputs
 
-Each pipeline run writes its candidates as `.lisp` files (one `norm` declaration, then one `act` per performative).
+Each pipeline run writes to `outputs/<run-id>/`:
+
+```
+outputs/<run-id>/
+  task-card.md          # task type, roles, objectives, conversation variables, inputs used
+  analysis.jsonl        # one line per conversation: metrics, how it ended, problems
+  candidates.md         # problem summary, then each candidate and its norms
+  candidates/
+    <candidate>/        # one folder per candidate: the norms directory a server would load
+      <norm>.lisp
+  language-log.jsonl    # constraints the language can't express yet
+```
+
+Each norm document has one `norm` declaration, then one `act` per performative.
 
 **Example**:
 ```lisp
@@ -74,7 +103,7 @@ It also writes a `language-log.jsonl`, one JSON object per constraint the agent 
 
 **Example:**
 ```json
-{"id": "LL-001", "language_commit": "d4c9141", "norm": "office-hours-booking", "run": "<E1-S1 run id>",
+{"id": "LL-001", "language_commit": "d4c9141", "candidate": "<candidate name>", "norm": "office-hours-booking", "run": "<E1-S1 run id>",
  "conversation": "<conversation id>", "messages": [4, 9],
  "wanted": "The server must answer a proposal within 60 seconds.", "construct": "turn",
  "why_not": "Norms add no timers; :after only refuses an act sent too early.",

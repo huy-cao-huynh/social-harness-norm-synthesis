@@ -6,3 +6,5 @@ outputs/
 
 # agent context
 CLAUDE.md
+# norm-check dependencies (installed per machine)
+tools/norm-check/node_modules/

@@ -15,6 +15,9 @@ These files are copied unchanged from the Social Harness repository.
 | `spec.md` | `docs/spec.md`: vocabulary, daemon, messaging and firewall. `norms.md` links into it, so keep the two side by side. |
 | `examples/*.lisp` | `examples/meetings/*.lisp`: the four example norms |
 
+The compiler the skill runs, `tools/norm-check/src/` at the repository root, is copied from the same
+commit (`src/norms/`); see `tools/norm-check/SOURCE.md`.
+
 Every norm the pipeline writes is compiled against this commit, so the language change log's
-`language_commit` should match it. When the language changes, re-copy all of these files
-together and update this page.
+`language_commit` should match it. When the language changes, re-copy all of these files and the
+compiler together, and update this page and `tools/norm-check/SOURCE.md`.
