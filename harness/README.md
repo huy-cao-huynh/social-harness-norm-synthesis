@@ -38,10 +38,12 @@ The folders `social-harness/`, `tau2-bench/` and
    password. `PGUSER`, `PGHOST` and `PGPORT` override the defaults.
 3. Install: `uv sync` in this folder. It installs `tau2-bench` from the folder
    beside this repository, unmodified.
-4. Put model keys in the environment, as LiteLLM expects them, such as
-   `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`; for an OpenAI-compatible server,
-   also `OPENAI_API_BASE` and an `openai/<model>` model string. Never pass a key
-   in `--*-llm-args`: the runner writes those to `run.json`.
+4. Put model keys in `tau2-bench/.env` (git-ignored there), which tau2 loads
+   when it is imported, or in the environment, which takes precedence. Use the
+   names LiteLLM expects, such as `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`; for an
+   OpenAI-compatible server, also `OPENAI_API_BASE` and an `openai/<model>`
+   model string. Never pass a key in `--*-llm-args`: the runner writes those to
+   `run.json`.
 
 ## Grading
 
