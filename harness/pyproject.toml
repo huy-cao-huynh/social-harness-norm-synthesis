@@ -1,0 +1,16 @@
+[project]
+name = "tau2-harness"
+version = "0.1.0"
+description = "Runs tau2-bench tasks with every agent and user message sent through a Social Harness daemon."
+requires-python = ">=3.12,<3.14"
+dependencies = ["tau2", "httpx"]
+
+[project.scripts]
+tau2-harness = "tau2_harness.runner:main"
+
+[tool.uv.sources]
+tau2 = { path = "../../tau2-bench", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

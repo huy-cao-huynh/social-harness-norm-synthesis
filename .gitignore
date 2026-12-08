@@ -1,8 +1,9 @@
 # trace repos
-social-harness-paper/
+traces/
 
-# outputs
-outputs/
+# experiments: track each experiment's norms/, ignore its runs and other outputs
+experiments/*/*
+!experiments/*/norms/
 
 # agent context
 CLAUDE.md

@@ -1,0 +1,112 @@
+# tau2-harness
+
+Runs [tau2-bench](https://github.com/sierra-research/tau2-bench) tasks with
+every message between the agent and the user simulator sent through a Social
+Harness daemon, which enforces an experiment's norms. It is step 3 of the
+pipeline in the [repository README](../README.md): re-running tasks with a
+candidate norm set loaded.
+
+## How it works
+
+- **Pass-through.** Each side's LLM is given the norms in its system prompt and
+  writes every act itself. The adapter sends that text unchanged with the
+  side's own token, and delivers it to the other side only if the daemon
+  stored it. A refused message is not delivered: the daemon's feedback goes
+  back to the same LLM, which writes it again. After 3 refusals in a row the
+  simulation ends as tau2's `user_error` or `agent_error`, scores 0, and is
+  marked as a harness failure.
+- **Outside the harness.** Tool calls stay inside tau2. tau2's fixed opening
+  greeting ("Hi! How can I help you today?") comes from its orchestrator, not
+  the agent, so the user's first message starts the norm's instance.
+- **Ending.** tau2 ends a simulation when the user's text contains
+  `###STOP###`, `###TRANSFER###` or `###OUT-OF-SCOPE###`. A norm for tau2
+  therefore has the client end with an act that carries that token in a field,
+  such as `(end :norm tau-conversation :signal "###STOP###")`.
+- **Workers.** Each worker runs its own `sharnessd` on its own port and
+  database, and runs its simulations one after another. Each simulation is its
+  own conversation, under its own client identity. A daemon restarts with
+  fresh tokens every `--tasks-per-daemon` simulations, or before its local
+  tokens' one-hour limit, and keeps its database.
+
+## Setup
+
+The folders `social-harness/`, `tau2-bench/` and
+`social-harness-norm-synthesis/` sit side by side.
+
+1. Build the daemon: `pnpm build` in `social-harness/`.
+2. Have PostgreSQL running locally; `createdb` and `psql` must work without a
+   password. `PGUSER`, `PGHOST` and `PGPORT` override the defaults.
+3. Install: `uv sync` in this folder. It installs `tau2-bench` from the folder
+   beside this repository, unmodified.
+4. Put model keys in the environment, as LiteLLM expects them, such as
+   `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`; for an OpenAI-compatible server,
+   also `OPENAI_API_BASE` and an `openai/<model>` model string. Never pass a key
+   in `--*-llm-args`: the runner writes those to `run.json`.
+
+## Grading
+
+tau2 grades with the database check plus, for some tasks, an LLM judge: the
+communicate-info judge (airline) and the NL-assertion judge (retail). By
+default these are tau2's pinned OpenAI models (`gpt-5.5` and
+`gpt-5.4-mini-2026-03-17`). `--judge-llm <model>` (with `--judge-llm-args`)
+sets both; `--communicate-scorer substring` grades communicate-info without a
+model. `run.json` records the judges used. Use the same judges in every
+condition you compare.
+
+Each simulation is saved before it is graded. A grading failure is recorded as
+`grading_error` with no reward, and the transcript and traces are kept.
+
+## Tasks
+
+Tasks load as `tau2 run` binds them for English text runs: tau2 2.0's English
+pack replaces 50 retail tasks (28 train, 22 test) with reviewed versions under
+the same ids. `run.json` lists the replaced ids. `--registry-tasks` uses the
+unreviewed registry tasks instead.
+
+## Experiments
+
+An experiment is a folder in `../experiments/`. With a `norms/` folder it runs
+under Social Harness; without one it runs plain tau2, as the baseline.
+
+| Experiment | Norms |
+| --- | --- |
+| `tau2-baseline` | none: plain tau2 |
+| `tau2-open` | acts only: either side may speak at any time |
+| `tau2-turns-only` | acts and strict turn-taking |
+
+A candidate from norm synthesis becomes an experiment by copying its folder to
+`../experiments/<name>/norms/`.
+
+## Running
+
+```sh
+cd harness
+
+uv run tau2-harness ../experiments/tau2-turns-only \
+  --domain airline --agent-llm openai/gpt-4.1 --user-llm openai/gpt-4.1 \
+  --num-tasks 5 --num-trials 1 --workers 2
+```
+
+`uv run tau2-harness --help` lists every option, including `--task-split`,
+`--task-ids`, `--judge-llm` and `--keep-databases`. `summary.jsonl` has one row
+per simulation: reward, termination, refusals, message and tool-call counts per
+side, tokens per side (refused generations included), cost and duration. Each run writes
+`../experiments/<name>/runs/<time>-<domain>-<model>/`; the runner's module
+documentation lists its contents. `traces/` in a run folder is the input for
+norm synthesis: give `traces/outcomes/` as an exclusion so the analysis leaves
+rewards unread.
+
+## Testing without a model
+
+`tests/scripted_run.py` replaces both LLMs with a script that writes acts, one
+of them refused, and runs everything else for real: daemons, tau2's
+orchestrator, export and traces. `SCRIPT=fail` makes the user write only
+prose, to exercise the three-refusal failure.
+
+```sh
+uv run python tests/scripted_run.py ../experiments/tau2-turns-only \
+  --domain airline --task-ids 0 1 2 --workers 2 --agent-llm scripted --user-llm scripted
+```
+
+Pick tasks whose evaluation needs no LLM; tasks with communication checks call
+the evaluator's model.
