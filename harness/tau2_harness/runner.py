@@ -37,6 +37,7 @@ from pathlib import Path
 from threading import Lock
 from typing import Any
 
+from litellm.llms.chatgpt.authenticator import Authenticator
 from loguru import logger
 import tau2.evaluator.evaluator_nl_assertions as nl_assertions
 from tau2.data_model.language import TaskSelection
@@ -57,6 +58,18 @@ from tau2_harness.adapter import Conversation, HarnessAgent, HarnessOrchestrator
 from tau2_harness.daemon import WorkerDaemon
 
 RESEARCH_ROOT = Path(__file__).resolve().parents[3]
+
+
+def _refuse_chatgpt_login(self: Authenticator, *args: Any, **kwargs: Any) -> None:
+    raise RuntimeError("ChatGPT device-code login is disabled in tau2-harness")
+
+
+# When a call to an `openai/chatgpt/<model>` model fails, LiteLLM's error mapping
+# resolves the model again without its `openai/` prefix. `chatgpt/` is LiteLLM's
+# ChatGPT-subscription provider, whose resolution starts a device-code login
+# that blocks the worker for up to 15 minutes. Failing at once lets the original
+# error through, which tau2 retries.
+Authenticator._login_device_code = _refuse_chatgpt_login
 
 
 @dataclass
