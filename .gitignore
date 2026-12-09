@@ -1,6 +1,3 @@
-# trace repos
-traces/
-
 # experiments: track each experiment's norms/, ignore its runs and other outputs
 experiments/*/*
 !experiments/*/norms/
