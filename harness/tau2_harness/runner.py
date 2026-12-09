@@ -3,7 +3,8 @@
 An experiment is a folder. If it holds a norms/ folder, every agent and user
 message goes through a Social Harness daemon that enforces those norms;
 otherwise the tasks run on plain tau2, as the baseline. Each run writes a new
-folder under the experiment's runs/:
+folder, runs/<split>/<time>-<domain>-<model>/, where <split> is --task-split or
+"all" when no split is given:
 
     run.json            configuration, models, task ids, and the commits used
     norms/              the exact norms the daemons enforced
@@ -88,12 +89,19 @@ def main(argv: list[str] | None = None) -> int:
 
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     model = re.sub(r"[^A-Za-z0-9]+", "-", args.agent_llm).strip("-")
-    run_dir = experiment / "runs" / f"{stamp}-{args.domain}-{model}"
+    run_dir = experiment / "runs" / (args.task_split or "all") / f"{stamp}-{args.domain}-{model}"
     for sub in ["simulations", "harness", "traces/conversations", "traces/outcomes", "traces/context"]:
         (run_dir / sub).mkdir(parents=True, exist_ok=True)
     norms_dir = run_dir / "norms"
     if harness:
         shutil.copytree(norms_src, norms_dir)
+    provider = None
+    if harness and os.environ.get("SHARNESS_DECISION_PROVIDER_KEY"):
+        provider = {
+            "model": args.decision_provider_model,
+            "minimumProbability": args.decision_provider_min_probability,
+            "timeoutMilliseconds": args.decision_provider_timeout_ms,
+        }
 
     config = {
         "experiment": experiment.name,
@@ -109,6 +117,7 @@ def main(argv: list[str] | None = None) -> int:
         "user_llm_args": args.user_llm_args,
         "llm_api_base": os.environ.get("OPENAI_API_BASE") or os.environ.get("OPENAI_BASE_URL"),
         "judges": judges,
+        "decision_provider": provider,
         "max_steps": args.max_steps,
         "max_errors": args.max_errors,
         "seed": args.seed,
@@ -123,6 +132,9 @@ def main(argv: list[str] | None = None) -> int:
     (run_dir / "run.json").write_text(json.dumps(config, indent=2) + "\n")
     print(f"Run folder: {run_dir}\n{len(jobs)} simulations on {args.workers} worker(s); "
           f"{'Social Harness' if harness else 'plain tau2 (no norms/ folder)'}.", flush=True)
+    if harness:
+        print(f"Decision provider: {provider['model'] if provider else 'none'}"
+              + ("" if provider else " (SHARNESS_DECISION_PROVIDER_KEY is not set)"), flush=True)
 
     summary_lock = Lock()
     summary = open(run_dir / "summary.jsonl", "w")
@@ -137,22 +149,36 @@ def main(argv: list[str] | None = None) -> int:
                   + (f" GRADING_ERROR={row['grading_error']}" if row.get("grading_error") else "")
                   + (f" ERROR={row['error']}" if row.get("error") else ""), flush=True)
 
+    # Every daemon starts before any simulation, so a startup failure (norms that
+    # need a decision provider without one, a missing key, a port in use) stops
+    # the run at once with sharnessd's own message.
+    daemons: dict[int, WorkerDaemon] = {}
+    if harness:
+        try:
+            for worker in range(args.workers):
+                if not jobs[worker::args.workers]:
+                    continue
+                daemons[worker] = WorkerDaemon(
+                    sharnessd=sharnessd,
+                    norms_dir=norms_dir,
+                    port=args.base_port + worker,
+                    database=f"sh_{stamp.replace('-', '_')}_{worker + 1}",
+                    work_dir=run_dir / "workers" / f"w{worker + 1}",
+                    subjects_per_generation=args.tasks_per_daemon,
+                    subject_prefix=f"{stamp}-w{worker + 1}",
+                    decision_provider=provider,
+                )
+                daemons[worker].start()
+        except Exception as error:
+            for daemon in daemons.values():
+                daemon.discard()
+            raise SystemExit(f"The daemons could not start, so no simulation ran.\n{error}")
+
     def work(worker: int) -> None:
         mine = jobs[worker::args.workers]
         if not mine:
             return
-        daemon = None
-        if harness:
-            daemon = WorkerDaemon(
-                sharnessd=sharnessd,
-                norms_dir=norms_dir,
-                port=args.base_port + worker,
-                database=f"sh_{stamp.replace('-', '_')}_{worker + 1}",
-                work_dir=run_dir / "workers" / f"w{worker + 1}",
-                subjects_per_generation=args.tasks_per_daemon,
-                subject_prefix=f"{stamp}-w{worker + 1}",
-            )
-            daemon.start()
+        daemon = daemons.get(worker)
         try:
             for job in mine:
                 record(_run_job(job, args, worker + 1, daemon, run_dir, scoring))
@@ -297,10 +323,12 @@ def _run_job(job: Job, args: argparse.Namespace, worker: int,
             with open(run_dir / "harness" / f"{job.id}.jsonl", "w") as out:
                 for event in events:
                     out.write(json.dumps(event) + "\n")
+            refused = [e for e in events if not e["passed"] and e.get("reason") != "unavailable"]
             row["sent"] = sum(1 for e in events if e["passed"])
-            row["refused"] = sum(1 for e in events if not e["passed"])
-            row["refused_client"] = sum(1 for e in events if not e["passed"] and e["sender"] == "client")
-            row["refused_server"] = sum(1 for e in events if not e["passed"] and e["sender"] == "server")
+            row["refused"] = len(refused)
+            row["refused_client"] = sum(1 for e in refused if e["sender"] == "client")
+            row["refused_server"] = sum(1 for e in refused if e["sender"] == "server")
+            row["unavailable"] = sum(1 for e in events if e.get("reason") == "unavailable")
             row["harness_failure"] = conversation.harness_failure
             conversation.client.client.close()
         row["seconds"] = round(time.time() - started, 1)
@@ -359,7 +387,8 @@ def _write_traces(run_dir: Path, job: Job, domain: str, simulation: Any,
         "client": conversation.client.name if conversation else None,
         "client_instructions": instructions,
         "messages": messages,
-        "refused_messages": [e for e in conversation.events if not e["passed"]]
+        "refused_messages": [e for e in conversation.events
+                             if not e["passed"] and e.get("reason") != "unavailable"]
         if conversation else [],
     }, indent=2))
     (run_dir / "traces" / "outcomes" / f"{job.id}.json").write_text(json.dumps({
@@ -414,6 +443,13 @@ def _parse(argv: list[str] | None) -> argparse.Namespace:
     p.add_argument("--seed", type=int, default=300)
     p.add_argument("--sharnessd", type=Path,
                    default=RESEARCH_ROOT / "social-harness" / "dist" / "main.js")
+    p.add_argument("--decision-provider-model", default="jev-1.14.0",
+                   help="Jev model that judges text rules; used when SHARNESS_DECISION_PROVIDER_KEY "
+                        "is set. A pinned version, since the jev-latest alias moves.")
+    p.add_argument("--decision-provider-min-probability", type=float, default=0.8,
+                   help="an answer below this probability is unsure, which refuses the message")
+    p.add_argument("--decision-provider-timeout-ms", type=int, default=15000,
+                   help="time limit for one check, all retries included")
     p.add_argument("--tasks-per-daemon", type=int, default=50,
                    help="simulations a daemon serves before it restarts with fresh tokens")
     p.add_argument("--keep-databases", action="store_true",

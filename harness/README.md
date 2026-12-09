@@ -15,6 +15,16 @@ candidate norm set loaded.
   back to the same LLM, which writes it again. After 3 refusals in a row the
   simulation ends as tau2's `user_error` or `agent_error`, scores 0, and is
   marked as a harness failure.
+- **Text rules.** A norm field with a `:description` is a text rule, which the
+  daemon's decision provider, TypeSafe's Jev, judges. With
+  `SHARNESS_DECISION_PROVIDER_KEY` set, the runner configures every daemon with
+  the Jev model `--decision-provider-model` (default `jev-1.14.0`, a pinned
+  version, since the `jev-latest` alias moves). Without the key, a norm set
+  with text rules can't run: the daemons refuse to start, and the runner stops
+  before any simulation. A check Jev can't complete (`unavailable`) is retried
+  with the same text after 2, 4 and 8 seconds, and counts as no refusal. If all
+  four attempts are unavailable, the simulation ends with an `error`, blamed on
+  neither side; re-run it.
 - **Outside the harness.** Tool calls stay inside tau2. tau2's fixed opening
   greeting ("Hi! How can I help you today?") comes from its orchestrator, not
   the agent, so the user's first message starts the norm's instance.
@@ -44,6 +54,9 @@ The folders `social-harness/`, `tau2-bench/` and
    OpenAI-compatible server, also `OPENAI_API_BASE` and an `openai/<model>`
    model string. Never pass a key in `--*-llm-args`: the runner writes those to
    `run.json`.
+5. For norms with text rules, put the Jev key in the same file as
+   `SHARNESS_DECISION_PROVIDER_KEY`. `run.json` records the provider settings,
+   never the key.
 
 ## Grading
 
@@ -71,7 +84,9 @@ An experiment is a folder in `../experiments/`:
 ```
 experiments/<name>/
   norms/    # optional: the .lisp norm documents the daemons load
-  runs/     # written by the runner, one folder per run
+  runs/     # written by the runner
+    <split>/  # the --task-split, or all
+      <time>-<domain>-<model>/   # one folder per run
 ```
 
 With a `norms/` folder the experiment runs under Social Harness; without one it
@@ -92,7 +107,7 @@ uv run tau2-harness ../experiments/<name> \
 `--task-ids`, `--judge-llm` and `--keep-databases`. `summary.jsonl` has one row
 per simulation: reward, termination, refusals, message and tool-call counts per
 side, tokens per side (refused generations included), cost and duration. Each run writes
-`../experiments/<name>/runs/<time>-<domain>-<model>/`; the runner's module
+`../experiments/<name>/runs/<split>/<time>-<domain>-<model>/`; the runner's module
 documentation lists its contents. `traces/` in a run folder is the input for
 norm synthesis: give `traces/outcomes/` as an exclusion so the analysis leaves
 rewards unread.

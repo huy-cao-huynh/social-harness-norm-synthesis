@@ -57,6 +57,7 @@ class WorkerDaemon:
         work_dir: Path,
         subjects_per_generation: int = 50,
         subject_prefix: str = "t",
+        decision_provider: dict | None = None,
     ):
         self.sharnessd = sharnessd
         self.norms_dir = norms_dir
@@ -65,6 +66,7 @@ class WorkerDaemon:
         self.work_dir = work_dir
         self.subjects_per_generation = subjects_per_generation
         self.subject_prefix = subject_prefix
+        self.decision_provider = decision_provider
         self.url = f"http://127.0.0.1:{port}/mcp"
         self._process: subprocess.Popen | None = None
         self._generation = 0
@@ -105,6 +107,11 @@ class WorkerDaemon:
     def stop(self) -> None:
         self._stop_process()
 
+    def discard(self) -> None:
+        """Stops the daemon and drops its database without exporting it."""
+        self._stop_process()
+        subprocess.run(["dropdb", "--if-exists", self.database], check=False)
+
     def export(self, dest: Path, drop: bool = True) -> None:
         """Writes messages.csv and firewall_checks.jsonl to dest, then drops the database."""
         dest.mkdir(parents=True, exist_ok=True)
@@ -142,6 +149,10 @@ class WorkerDaemon:
             "serverAgent": {"name": "server", "subject": SERVER_SUBJECT},
             "normsDirectory": str(self.norms_dir),
         }
+        if self.decision_provider is not None:
+            # Its key reaches the daemon as SHARNESS_DECISION_PROVIDER_KEY, inherited
+            # from this process's environment.
+            settings["decisionProvider"] = self.decision_provider
         settings_path = self.work_dir / "settings.json"
         settings_path.write_text(json.dumps(settings, indent=2) + "\n")
         env = {

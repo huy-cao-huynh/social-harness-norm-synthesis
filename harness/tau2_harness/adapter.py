@@ -10,6 +10,12 @@ HarnessOrchestrator turns into tau2's AGENT_ERROR or USER_ERROR: tau2 then
 finalizes and scores the simulation (0, as a premature end) and keeps its
 transcript.
 
+A check the daemon could not complete (reason `unavailable`: the decision
+provider failed or timed out) says nothing about the message. The adapter sends
+the same text again after each wait in UNAVAILABLE_RETRY_SECONDS, without asking
+the LLM to rewrite it or counting a refusal. If every attempt is unavailable,
+JudgeUnavailable ends the simulation as an error, blamed on neither side.
+
 Tool calls stay inside tau2 and never reach the daemon. tau2's fixed opening
 greeting is sent by its orchestrator, not by the agent, so it is not routed
 either: the user's first message starts the norm's instance.
@@ -32,6 +38,7 @@ from tau2_harness.daemon import ClientIdentity
 from tau2_harness.mcp_client import McpClient
 
 MAX_REFUSALS = 3
+UNAVAILABLE_RETRY_SECONDS = (2, 4, 8)
 
 Role = Literal["client", "server"]
 
@@ -42,6 +49,17 @@ class HarnessFailure(Exception):
     def __init__(self, side: Literal["agent", "user"]):
         super().__init__(f"the {side} had {MAX_REFUSALS} messages in a row refused")
         self.side = side
+
+
+class JudgeUnavailable(Exception):
+    """The daemon could not check a message after every retry; role is "client" or "server"."""
+
+    def __init__(self, role: str):
+        super().__init__(
+            f"the {role}'s message could not be checked: the decision provider was "
+            f"unavailable {len(UNAVAILABLE_RETRY_SECONDS) + 1} times"
+        )
+        self.role = role
 
 
 class HarnessOrchestrator(Orchestrator):
@@ -73,30 +91,43 @@ class Conversation:
              usage: dict[str, Any] | None = None) -> tuple[bool, str]:
         """Sends text as role. Returns whether the daemon stored it, and its feedback if not.
 
-        usage is the token usage of the generation that wrote text, kept so that
-        refused generations, which never reach tau2's trajectory, are still counted.
+        An unavailable check is retried with the same text (see the module
+        documentation); JudgeUnavailable is raised when every attempt is
+        unavailable. Every attempt is logged in events with its reason.
+
+        usage is the token usage of the generation that wrote text. It is logged
+        only on the attempt that settles the send, so that refused generations,
+        which never reach tau2's trajectory, are counted once.
         """
         arguments: dict[str, Any] = {"text": text}
         if self.last_msg_id is not None:
             arguments["replyToMsgId"] = self.last_msg_id
         if role == "server":
             arguments["to"] = self.client.name
-            result = self.server.call("send_message", arguments)
-        else:
-            result = self.client.client.call("send_message", arguments)
-        passed = not result.is_error
-        if passed:
-            self.last_msg_id = result.structured["msgId"]
-        self.events.append({
-            "at": time.time(),
-            "sender": role,
-            "passed": passed,
-            "msgId": self.last_msg_id if passed else None,
-            "text": text,
-            "feedback": None if passed else result.text,
-            "usage": usage,
-        })
-        return passed, result.text
+        mcp = self.server if role == "server" else self.client.client
+        for wait in (*UNAVAILABLE_RETRY_SECONDS, None):
+            result = mcp.call("send_message", arguments)
+            passed = not result.is_error
+            reason = None if passed else (result.structured or {}).get("reason")
+            unavailable = reason == "unavailable"
+            if passed:
+                self.last_msg_id = result.structured["msgId"]
+            self.events.append({
+                "at": time.time(),
+                "sender": role,
+                "passed": passed,
+                "msgId": self.last_msg_id if passed else None,
+                "text": text,
+                "reason": reason,
+                "feedback": None if passed else result.text,
+                "usage": None if unavailable else usage,
+            })
+            if not unavailable:
+                return passed, result.text
+            if wait is None:
+                raise JudgeUnavailable(role)
+            time.sleep(wait)
+        raise AssertionError("unreachable")
 
     def norms_prompt(self, role: Role) -> str:
         """The system-prompt section that gives a side the server's norms, as that side reads them."""
