@@ -182,7 +182,8 @@ separate from the others.
 
 ### 2b. Write each norm document
 
-Write each candidate as a folder, `candidates/<candidate-name>/`, holding one `<norm-name>.lisp` per norm:
+Write each candidate as an experiment the harness runner can load, `experiments/<run-id>/<candidate-name>/norms/`,
+holding one `<norm-name>.lisp` per norm:
 one `norm` declaration, then one `act` per performative. Ground each choice in norms.md:
 
 - **Describe the exchange in the norm's `:description`.** `read_norms` gives every agent each norm's
@@ -212,7 +213,7 @@ one `norm` declaration, then one `act` per performative. Ground each choice in n
 Compile every candidate with the harness compiler, from the repository root:
 
 ```
-npm --prefix tools/norm-check run check -- outputs/<run-id>/candidates
+npm --prefix tools/norm-check run check -- experiments/<run-id>
 ```
 
 It compiles each document, then each candidate as the set a server would load, and prints the first rule
@@ -234,15 +235,15 @@ under construct `scope`. Copy `language_commit` from `references/SOURCE.md`.
 
 ## Outputs
 
-Write everything to `outputs/<run-id>/`:
+Write the analysis to `outputs/<run-id>/` and the candidates to `experiments/<run-id>/`:
 
 | File | Contents |
 |---|---|
-| `task-card.md` | Step 1a, including the inputs used |
-| `analysis.jsonl` | One line per conversation (step 1b) |
-| `candidates/<candidate>/*.lisp` | One folder per candidate, one document per norm |
-| `candidates.md` | Problem summary and metrics (1c); then for each candidate: what it targets or tries that the others do not, which problems it addresses, which it leaves and why, what it leaves out of coverage and why, content checks included and why, any field descriptions and why, any side favored and why, `compiled`, commit, whether it needs a decision provider; then for each of its norms: the exchange it governs and why it is a separate norm |
-| `language-log.jsonl` | One line per inexpressible constraint |
+| `outputs/<run-id>/task-card.md` | Step 1a, including the inputs used |
+| `outputs/<run-id>/analysis.jsonl` | One line per conversation (step 1b) |
+| `experiments/<run-id>/<candidate>/norms/*.lisp` | One experiment folder per candidate, one document per norm. The runner loads it as is and writes its runs beside `norms/`. |
+| `outputs/<run-id>/candidates.md` | Problem summary and metrics (1c); then for each candidate: what it targets or tries that the others do not, which problems it addresses, which it leaves and why, what it leaves out of coverage and why, content checks included and why, any field descriptions and why, any side favored and why, `compiled`, commit, whether it needs a decision provider; then for each of its norms: the exchange it governs and why it is a separate norm |
+| `outputs/<run-id>/language-log.jsonl` | One line per inexpressible constraint |
 
 `language-log.jsonl` line:
 

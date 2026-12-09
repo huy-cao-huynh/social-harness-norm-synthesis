@@ -90,8 +90,8 @@ experiments/<name>/
 ```
 
 With a `norms/` folder the experiment runs under Social Harness; without one it
-runs plain tau2, as the baseline. A candidate from norm synthesis becomes an
-experiment by copying its folder to `../experiments/<name>/norms/`.
+runs plain tau2, as the baseline. Norm synthesis writes each
+candidate as an experiment, `../experiments/<run-id>/<candidate>/`.
 
 ## Running
 

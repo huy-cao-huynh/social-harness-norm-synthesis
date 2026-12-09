@@ -3,8 +3,9 @@
  *
  * Usage, from anywhere: npm --prefix tools/norm-check run check -- <folder>
  *
- * <folder> is either one candidate (a folder of .lisp files) or a folder of
- * candidates (each subfolder holding .lisp files). Each document is compiled
+ * <folder> is either one candidate or a folder of candidates. A candidate is a
+ * folder that holds .lisp files, or an experiment folder whose norms/ subfolder
+ * holds them. Each document is compiled
  * on its own, then each candidate is compiled as the set a daemon would load
  * from its normsDirectory. Exits 1 if anything fails.
  */
@@ -15,7 +16,12 @@ import { compileNorm } from "./src/compiler.js";
 import { compileNorms } from "./src/index.js";
 
 const lispFiles = (dir: string) =>
-  readdirSync(dir).filter((f) => f.endsWith(".lisp")).sort();
+  existsSync(dir) && statSync(dir).isDirectory()
+    ? readdirSync(dir).filter((f) => f.endsWith(".lisp")).sort()
+    : [];
+
+/** The folder holding a candidate's .lisp files: the candidate itself, or its norms/ subfolder. */
+const normsOf = (dir: string) => (lispFiles(dir).length > 0 ? dir : join(dir, "norms"));
 
 const arg = process.argv[2];
 if (arg === undefined) {
@@ -29,11 +35,11 @@ if (!existsSync(root) || !statSync(root).isDirectory()) {
 }
 
 const candidates =
-  lispFiles(root).length > 0
+  lispFiles(normsOf(root)).length > 0
     ? [root]
     : readdirSync(root)
         .map((d) => join(root, d))
-        .filter((d) => statSync(d).isDirectory() && lispFiles(d).length > 0)
+        .filter((d) => statSync(d).isDirectory() && lispFiles(normsOf(d)).length > 0)
         .sort();
 if (candidates.length === 0) {
   console.error(`No .lisp files in ${root} or its subfolders.`);
@@ -43,7 +49,9 @@ if (candidates.length === 0) {
 let failures = 0;
 for (const dir of candidates) {
   console.log(`candidate ${basename(dir)}`);
-  const documents = lispFiles(dir).map((f) => [f, readFileSync(join(dir, f), "utf8")] as const);
+  const documents = lispFiles(normsOf(dir)).map(
+    (f) => [f, readFileSync(join(normsOf(dir), f), "utf8")] as const,
+  );
   for (const [file, text] of documents) {
     const compiled = compileNorm(text);
     if (Either.isLeft(compiled)) {

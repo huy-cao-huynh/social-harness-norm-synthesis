@@ -40,7 +40,7 @@ The skill stops and asks you to finish setup if `tools/norm-check/node_modules/`
 | Placeholder | What to put |
 |---|---|
 | `<trace-folder>` | The folder that holds the conversations, relative to this folder. It can also hold role context and outcome records; the skill sorts them and leaves outcome records unread. |
-| `<run-id>` | A name for this pipeline run. Outputs go to `outputs/<run-id>/`. |
+| `<run-id>` | A name for this pipeline run. The analysis goes to `outputs/<run-id>/` and the candidates to `experiments/<run-id>/`. |
 | `<scope>` | Which part of the trace folder to analyze: everything, or a subfolder for a pilot. |
 | `<exclusions>` | Folders or files the skill must leave unread, such as held-out traces or post-run summaries. Write `none` if there are none. |
 
@@ -60,17 +60,20 @@ each candidate and its norms with what they target, and the number of language-l
 
 ## Outputs
 
-Each pipeline run writes to `outputs/<run-id>/`:
+Each pipeline run writes its analysis to `outputs/<run-id>/` and its candidates to
+`experiments/<run-id>/`, where the harness runner loads them:
 
 ```
 outputs/<run-id>/
   task-card.md          # task type, roles, objectives, conversation variables, inputs used
   analysis.jsonl        # one line per conversation: metrics, how it ended, problems
   candidates.md         # problem summary, then each candidate and its norms
-  candidates/
-    <candidate>/        # one folder per candidate: the norms directory a server would load
-      <norm>.lisp
   language-log.jsonl    # constraints the language can't express yet
+experiments/<run-id>/
+  <candidate>/          # one experiment per candidate
+    norms/              # the norms directory a server would load
+      <norm>.lisp
+    runs/               # written later by the runner
 ```
 
 Each norm document has one `norm` declaration, then one `act` per performative.
