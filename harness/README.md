@@ -49,8 +49,7 @@ The folders `social-harness/`, `tau2-bench/` and
 
 tau2 grades with the database check plus, for some tasks, an LLM judge: the
 communicate-info judge (airline) and the NL-assertion judge (retail). By
-default these are tau2's pinned OpenAI models (`gpt-5.5` and
-`gpt-5.4-mini-2026-03-17`). `--judge-llm <model>` (with `--judge-llm-args`)
+default these are tau2's pinned judge models. `--judge-llm <model>` (with `--judge-llm-args`)
 sets both; `--communicate-scorer substring` grades communicate-info without a
 model. `run.json` records the judges used. Use the same judges in every
 condition you compare.
@@ -60,31 +59,31 @@ Each simulation is saved before it is graded. A grading failure is recorded as
 
 ## Tasks
 
-Tasks load as `tau2 run` binds them for English text runs: tau2 2.0's English
-pack replaces 50 retail tasks (28 train, 22 test) with reviewed versions under
-the same ids. `run.json` lists the replaced ids. `--registry-tasks` uses the
+Tasks load as `tau2 run` binds them for English text runs: tau2's English pack
+replaces some registry tasks with reviewed versions under the same ids.
+`run.json` lists the replaced ids. `--registry-tasks` uses the
 unreviewed registry tasks instead.
 
 ## Experiments
 
-An experiment is a folder in `../experiments/`. With a `norms/` folder it runs
-under Social Harness; without one it runs plain tau2, as the baseline.
+An experiment is a folder in `../experiments/`:
 
-| Experiment | Norms |
-| --- | --- |
-| `tau2-baseline` | none: plain tau2 |
-| `tau2-open` | acts only: either side may speak at any time |
-| `tau2-turns-only` | acts and strict turn-taking |
+```
+experiments/<name>/
+  norms/    # optional: the .lisp norm documents the daemons load
+  runs/     # written by the runner, one folder per run
+```
 
-A candidate from norm synthesis becomes an experiment by copying its folder to
-`../experiments/<name>/norms/`.
+With a `norms/` folder the experiment runs under Social Harness; without one it
+runs plain tau2, as the baseline. A candidate from norm synthesis becomes an
+experiment by copying its folder to `../experiments/<name>/norms/`.
 
 ## Running
 
 ```sh
 cd harness
 
-uv run tau2-harness ../experiments/tau2-turns-only \
+uv run tau2-harness ../experiments/<name> \
   --domain airline --agent-llm openai/gpt-4.1 --user-llm openai/gpt-4.1 \
   --num-tasks 5 --num-trials 1 --workers 2
 ```
@@ -106,9 +105,11 @@ orchestrator, export and traces. `SCRIPT=fail` makes the user write only
 prose, to exercise the three-refusal failure.
 
 ```sh
-uv run python tests/scripted_run.py ../experiments/tau2-turns-only \
+uv run python tests/scripted_run.py ../experiments/<name> \
   --domain airline --task-ids 0 1 2 --workers 2 --agent-llm scripted --user-llm scripted
 ```
 
-Pick tasks whose evaluation needs no LLM; tasks with communication checks call
+The script writes `open`, `reply` or `say`, and `end` acts, so the experiment's
+norm must declare those acts, or have no `norms/` folder. Pick tasks whose
+evaluation needs no LLM; tasks with communication checks call
 the evaluator's model.

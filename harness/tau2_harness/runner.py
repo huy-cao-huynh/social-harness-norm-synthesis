@@ -150,6 +150,7 @@ def main(argv: list[str] | None = None) -> int:
                 database=f"sh_{stamp.replace('-', '_')}_{worker + 1}",
                 work_dir=run_dir / "workers" / f"w{worker + 1}",
                 subjects_per_generation=args.tasks_per_daemon,
+                subject_prefix=f"{stamp}-w{worker + 1}",
             )
             daemon.start()
         try:
@@ -355,6 +356,7 @@ def _write_traces(run_dir: Path, job: Job, domain: str, simulation: Any,
     ]
     (run_dir / "traces" / "conversations" / f"{job.id}.json").write_text(json.dumps({
         "id": job.id, "task_id": str(job.task.id), "trial": job.trial, "domain": domain,
+        "client": conversation.client.name if conversation else None,
         "client_instructions": instructions,
         "messages": messages,
         "refused_messages": [e for e in conversation.events if not e["passed"]]
@@ -406,7 +408,8 @@ def _parse(argv: list[str] | None) -> argparse.Namespace:
     p.add_argument("--num-trials", type=int, default=1)
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--base-port", type=int, default=4401)
-    p.add_argument("--max-steps", type=int, default=100)
+    p.add_argument("--max-steps", type=int, default=200,
+                   help="tau2's step limit; 200 is tau2's own default")
     p.add_argument("--max-errors", type=int, default=10)
     p.add_argument("--seed", type=int, default=300)
     p.add_argument("--sharnessd", type=Path,

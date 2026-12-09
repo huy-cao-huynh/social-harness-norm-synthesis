@@ -1,9 +1,13 @@
 """One worker's sharnessd: its database, its process, and a client identity per task.
 
 Each task runs in its own conversation, so it gets its own client subject: an
-instance a failed task leaves open can never block the next task. Local tokens
-are fixed when the daemon starts and expire an hour later, so the daemon is
-restarted with a fresh batch of subjects and tokens when the batch runs out or
+instance a failed task leaves open can never block the next task. Subjects
+carry a prefix unique to the run and worker, so a client name, which the daemon
+derives from the subject, identifies one conversation across all workers and
+runs.
+
+Local tokens are fixed when the daemon starts and expire an hour later, so the
+daemon is restarted with a fresh batch of subjects and tokens when the batch runs out or
 the generation is GENERATION_SECONDS old. The check runs only when a task
 starts, so GENERATION_SECONDS leaves room for the longest simulation to finish
 inside the hour. Restarts keep the database, so every
@@ -18,6 +22,7 @@ from __future__ import annotations
 import getpass
 import json
 import os
+import re
 import secrets
 import subprocess
 import time
@@ -51,6 +56,7 @@ class WorkerDaemon:
         database: str,
         work_dir: Path,
         subjects_per_generation: int = 50,
+        subject_prefix: str = "t",
     ):
         self.sharnessd = sharnessd
         self.norms_dir = norms_dir
@@ -58,6 +64,7 @@ class WorkerDaemon:
         self.database = database
         self.work_dir = work_dir
         self.subjects_per_generation = subjects_per_generation
+        self.subject_prefix = subject_prefix
         self.url = f"http://127.0.0.1:{port}/mcp"
         self._process: subprocess.Popen | None = None
         self._generation = 0
@@ -119,13 +126,15 @@ class WorkerDaemon:
     def _launch(self) -> None:
         self._generation += 1
         subjects = [
-            f"t{n:05d}" for n in range(
+            f"{self.subject_prefix}-t{n:05d}" for n in range(
                 self._next_subject, self._next_subject + self.subjects_per_generation
             )
         ]
         self._next_subject += self.subjects_per_generation
         self._tokens = {s: secrets.token_hex(24) for s in [SERVER_SUBJECT, *subjects]}
-        token_env = {s: f"SHARNESS_TOKEN_{s.upper()}" for s in self._tokens}
+        token_env = {
+            s: f"SHARNESS_TOKEN_{re.sub(r'[^A-Z0-9]', '_', s.upper())}" for s in self._tokens
+        }
         settings = {
             "host": "127.0.0.1",
             "port": self.port,
